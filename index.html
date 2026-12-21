@@ -230,13 +230,30 @@ h2.big{font-size:clamp(38px,5vw,64px)}
 .callbar.show{transform:none}.callbar a{display:block;text-align:center;background:var(--gold);color:var(--char);font-weight:700;padding:16px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
 }
 @media(prefers-reduced-motion:reduce){.rv,.ln>span{opacity:1!important;transform:none!important;transition:none!important}.scrollcue:after{animation:none}}
+
+.hold-logo{display:block;width:230px;height:auto;transform:translateY(115%);animation:hRise .8s var(--ease-out,cubic-bezier(.22,1,.36,1)) .15s forwards}
+@media(max-width:600px){.hold-logo{width:180px}}
+
+.feat2{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;background:var(--corr);color:#fff;--c:64px;clip-path:var(--cut);padding:64px}
+.f2-text h2{margin:14px 0 30px}.f2-text h3{font-size:30px;letter-spacing:-.03em}.f2-text p{color:#d9d6cc;margin:10px 0 26px;max-width:34em}
+.f2-text .facts{margin-bottom:30px}
+.f2-imgs{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.f2-a,.f2-b{position:relative;overflow:hidden;aspect-ratio:9/15;--c:36px;clip-path:var(--cut)}.f2-b{margin-top:70px}
+.f2-imgs .par{position:absolute;left:0;right:0;top:-6%;height:112%}.f2-imgs img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.feat2{grid-template-columns:1fr;padding:30px 22px;gap:30px;--c:36px}.f2-b{margin-top:40px}}
+
+@media(max-width:860px){.hero-box{display:flex;flex-direction:column;justify-content:flex-end;padding:110px 20px 18px;min-height:0!important;height:auto!important}
+.hero-in{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important}
+.hero h1{margin:18px 0 16px}.hero p.sub{margin-bottom:22px}.hero-cta .btn{padding:14px 18px}
+.hero-rev{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;width:100%!important;margin-top:24px}}
+.band-in{max-width:1296px;margin-left:auto;margin-right:auto}
 </style>
 </head>
 <body>
 <!-- HOLD -->
 <div class="hold" id="hold" aria-hidden="true">
   <div class="hold-stack">
-    <div class="hold-mask"><span class="hold-word">SAL<em>.</em>ROOFING</span></div>
+    <div class="hold-mask"><img class="hold-logo" src="/sal-roofing-logo.png" alt="SAL Roofing" width="600" height="241"></div>
     <div class="hold-track"><div class="hold-fill"></div></div>
     <div class="hold-status">Sydney · Metal Roofing</div>
   </div>
@@ -257,7 +274,7 @@ h2.big{font-size:clamp(38px,5vw,64px)}
 <div class="sheet-foot"><a href="#quote" class="btn btn-gold"><span class="roll"><i><b>Get a free quote</b></i></span> <span class="ar">↗</span></a></div></aside></div>
 <!-- HERO -->
 <header class="hero"><div class="wrap"><div class="hero-box">
-<img class="hero-bg" src="sal-roofing-potts-point-drone.jpg" alt="Drone shot of a new SAL Roofing metal roof with Velux skylights" fetchpriority="high">
+<video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="sal-roofing-hero-poster.jpg" aria-hidden="true"><source src="sal-roofing-hero-video-1.mp4" type="video/mp4"></video>
 <div class="hero-shade"></div>
 <div class="hero-in"><span class="pill">Eastern Suburbs · Sutherland Shire</span>
 <h1><span class="ln"><span style="--k:0">Metal roofs built</span></span><span class="ln"><span style="--k:1">for the coast<em class="dot">.</em></span></span></h1>
@@ -287,13 +304,14 @@ h2.big{font-size:clamp(38px,5vw,64px)}
 <a class="tile dark rv" href="/emergency"><span class="live">Answering now</span><h3>24/7 storm damage</h3><p>Lifted sheets, active leaks, fallen branches.</p><span class="more">Get it made safe →</span></a></div>
 </div></section>
 <!-- FEATURED -->
-<section id="work"><div class="wrap"><div class="feat rv sc">
-<div class="par" data-par="-.1"><img class="base" src="sal-roofing-potts-point-skylight.jpg" alt=""></div>
-<div class="wipe" data-wipe><div class="par" data-par="-.1" style="top:-12%;height:124%;position:absolute;left:0;right:0"><img src="sal-roofing-potts-point-skylight.jpg" alt="Velux skylights in the new Potts Point roof"></div></div>
-<div class="feat-top" data-lines><span class="eyebrow" style="color:var(--gold)">Featured project</span><h2><span class="ln"><span style="--k:0">The work speaks</span></span><span class="ln"><span style="--k:1">for itself<em class="dot">.</em></span></span></h2></div>
-<div class="feat-btm"><div><h3>Potts Point terrace</h3><p>A full metal roof with Velux skylights on a tight inner-city terrace. Old roof off, new sheeting, flashings and skylights in, on a site with no room for error.</p>
-<a href="https://www.instagram.com/p/DbXqf4PPqyY/" class="btn btn-gold" target="_blank" rel="noopener"><span class="roll"><i><b>Watch the job on Instagram</b></i></span> <span class="ar">↗</span></a></div>
-<div class="facts"><div><small>Job</small><b>Full metal reroof</b></div><div><small>Extras</small><b>Velux skylights</b></div><div><small>Where</small><b>Potts Point</b></div></div></div>
+<section id="work"><div class="wrap"><div class="feat2 rv sc">
+<div class="f2-text" data-lines><span class="eyebrow" style="color:var(--gold)">Featured project</span>
+<h2 class="big"><span class="ln"><span style="--k:0">The work speaks</span></span><span class="ln"><span style="--k:1">for itself<em class="dot">.</em></span></span></h2>
+<h3>Potts Point terrace</h3><p>A full metal roof with Velux skylights on a tight inner-city terrace. Old roof off, new sheeting, flashings and skylights in, on a site with no room for error.</p>
+<div class="facts"><div><small>Job</small><b>Full metal reroof</b></div><div><small>Extras</small><b>Velux skylights</b></div><div><small>Where</small><b>Potts Point</b></div></div>
+<a href="https://www.instagram.com/p/DbXqf4PPqyY/" target="_blank" rel="noopener" class="btn btn-gold"><span class="roll"><i><b>Watch the job on Instagram</b></i></span> <span class="ar">↗</span></a></div>
+<div class="f2-imgs"><div class="f2-a"><div class="par" data-par="-.06"><img src="sal-roofing-potts-point-drone.jpg" alt="Drone shot of the new metal roof and skylights at Potts Point" loading="lazy"></div></div>
+<div class="f2-b"><div class="par" data-par=".06"><img src="sal-roofing-potts-point-skylight.jpg" alt="New Velux skylight in the Potts Point roof" loading="lazy"></div></div></div>
 </div></div></section>
 <!-- CREW -->
 <section class="sec crewsec" id="crew" style="margin-top:120px"><div class="wrap">

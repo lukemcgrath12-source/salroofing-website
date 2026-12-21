@@ -473,6 +473,24 @@ h1 em,.big em,h2 em{font-style:normal!important;font-weight:700!important}
 .sblock{padding:24px!important}.band{padding:70px 0!important}.band-in{padding:30px 24px!important}.sec{padding:80px 0}
 }
 @media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}}
+
+.hold-logo{display:block;width:230px;height:auto;transform:translateY(115%);animation:hRise .8s var(--ease-out,cubic-bezier(.22,1,.36,1)) .15s forwards}
+@media(max-width:600px){.hold-logo{width:180px}}
+
+/* spacing pass */
+.sec-dark{background:none!important;padding:16px 0!important;color:var(--cream,#F2F2F0)}
+.sec-dark>.wrap{max-width:1296px;width:calc(100% - 64px);background:var(--corr);--c:64px;clip-path:var(--cut);padding:96px 64px!important}
+.ledger+.sec-dark,.ledger+section.sec-dark{margin-top:0}
+.sec-dark+.band{padding-top:96px!important}
+.sec-dark+.sec{padding-top:110px}
+@media(max-width:860px){.sec-dark>.wrap{width:calc(100% - 28px);--c:36px;padding:56px 22px!important}}
+
+/* fixes 2 */
+.sec-dark:before,.sec-dark:after,.phead:before,.phead:after{display:none!important}
+.lcell .llab{color:var(--text-mid,#5D5C53)!important;font-size:11px!important}.lcell:nth-child(2) .llab{color:#cfcabd!important}
+.band-in{max-width:1296px!important;width:calc(100% - 64px)!important;margin-left:auto!important;margin-right:auto!important}
+.sec-dark>.wrap{margin-left:auto!important;margin-right:auto!important}
+@media(max-width:860px){.band-in{width:calc(100% - 28px)!important}.sec-dark>.wrap{width:calc(100% - 28px)!important}}
 </style>
 
 <!-- Google Analytics 4 -->
@@ -489,7 +507,7 @@ h1 em,.big em,h2 em{font-style:normal!important;font-weight:700!important}
 
 <div class="hold" id="hold" aria-hidden="true">
   <div class="hold-stack">
-    <div class="hold-mask"><span class="hold-word">SAL<em>.</em>ROOFING</span></div>
+    <div class="hold-mask"><img class="hold-logo" src="/sal-roofing-logo.png" alt="SAL Roofing" width="600" height="241"></div>
     <div class="hold-track"><div class="hold-fill"></div></div>
     <div class="hold-status">Sydney &middot; Metal Roofing</div>
   </div>
@@ -510,7 +528,7 @@ h1 em,.big em,h2 em{font-style:normal!important;font-weight:700!important}
 <div class="sheet-foot"><a href="/#quote" class="btn btn-gold"><span class="roll"><i><b>Get a free quote</b></i></span> <span class="ar">↗</span></a></div></aside></div>
 <header class="phead">
   
-  <div class="wrap"><div class="phead-box"><img class="phead-bg" src="sal-roofing-potts-point-skylight.jpg" alt="" fetchpriority="high"><div class="phead-shade"></div><div class="phead-in">
+  <div class="wrap"><div class="phead-box"><img class="phead-bg" src="sal-roofing-service-replacements.jpg" alt="" fetchpriority="high"><div class="phead-shade"></div><div class="phead-in">
     <div class="crumb"><a href="/">Home</a> &rsaquo; <span>Eastern Suburbs</span></div>
     <span class="eyebrow">Eastern Suburbs</span>
     <h1>Roofing in the <em>Eastern Suburbs.</em></h1>

@@ -53,39 +53,6 @@
 </script>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --char:#141414;--char-2:#1B1B19;--char-3:#242422;--char-4:#33322E;
-  --gold:#C8A86B;--gold-dk:#AB8B4E;--gold-soft:rgba(200,168,107,.16);
-  --cream:#F2F2F0;--cream-2:#E9E8E3;--line:#DCDAD2;--white:#fff;
-  --text:#17170F;--text-mid:#5D5C53;--text-faint:#8D8C81;
-  --mono:'IBM Plex Mono',ui-monospace,monospace;
-  --sans:'Poppins',-apple-system,BlinkMacSystemFont,sans-serif;
-  --ease:cubic-bezier(.25,.1,.25,1);
-  --ease-out:cubic-bezier(.22,1,.36,1);
-}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--sans);color:var(--text);line-height:1.6;background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img,video{display:block;max-width:100%}
-a{text-decoration:none;color:inherit}
-::selection{background:var(--gold);color:var(--char)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
-.wrap{max-width:1400px;margin:0 auto}
-.px{padding-left:20px;padding-right:20px}
-@media(min-width:640px){.px{padding-left:34px;padding-right:34px}}
-@media(min-width:1024px){.px{padding-left:52px;padding-right:52px}}
-
-/* ---------- UTILITY TYPE ---------- */
-.mono{font-family:var(--mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase}
-.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
-
-/* ---------- SIGNATURE: PITCH RULE ---------- */
-/* A gold hairline set at roof pitch (22.5°) — the page's recurring mark */
-.pitch{position:relative;height:1px;background:var(--line);overflow:visible}
-.pitch::after{content:'';position:absolute;left:0;top:0;width:74px;height:1px;background:var(--gold);transform-origin:left center;transform:rotate(-22.5deg)}
-.pitch-dark{background:rgba(255,255,255,.09)}
-.pitch-dark::after{background:var(--gold)}
-
 /* ---------- HOLD SCREEN ---------- */
 .hold{position:fixed;inset:0;background:var(--char);z-index:9999;display:flex;align-items:center;justify-content:center;transition:transform .8s cubic-bezier(.76,0,.24,1),visibility .8s}
 .hold.exit{transform:translateY(-101%);visibility:hidden;pointer-events:none}
@@ -96,422 +63,176 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .hold-track{width:190px;height:1px;background:rgba(255,255,255,.13);position:relative;overflow:hidden}
 .hold-fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--gold);animation:hFill .85s var(--ease-out) .5s forwards}
 .hold-status{font-family:var(--mono);font-size:9px;letter-spacing:.5em;text-transform:uppercase;color:rgba(255,255,255,.3);opacity:0;animation:hFade .8s ease .65s forwards}
-@keyframes hRise{to{transform:translateY(0)}}
-@keyframes hFill{to{width:100%}}
-@keyframes hFade{to{opacity:1}}
-
-/* ---------- ROLL BUTTON ---------- */
-.btn{display:inline-flex;align-items:center;gap:10px;border:none;cursor:pointer;border-radius:999px;padding:7px 7px 7px 22px;font-family:var(--sans);font-size:13.5px;font-weight:500;transition:background .45s var(--ease),color .45s var(--ease)}
-.btn .roll{display:block;overflow:hidden;height:20px}
-.btn .roll i{display:flex;flex-direction:column;font-style:normal;transition:transform .5s var(--ease)}
-.btn .roll b{height:20px;display:flex;align-items:center;font-weight:500;white-space:nowrap}
-.btn:hover .roll i{transform:translateY(-50%)}
-.btn .circ{width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .5s var(--ease)}
-.btn:hover .circ{transform:rotate(-45deg)}
-.btn-gold{background:var(--gold);color:var(--char)}
-.btn-gold:hover{background:var(--gold-dk)}
-.btn-gold .circ{background:var(--char)}
-.btn-gold .circ svg{stroke:var(--gold)}
-.btn-dark{background:var(--char);color:var(--cream)}
-.btn-dark:hover{background:var(--char-3)}
-.btn-dark .circ{background:var(--gold)}
-.btn-dark .circ svg{stroke:var(--char)}
-.btn-ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
-.btn-ghost:hover{background:rgba(255,255,255,.08)}
-.btn-ghost .circ{background:rgba(255,255,255,.14)}
-.btn-ghost .circ svg{stroke:var(--cream)}
-
-/* ---------- NAV ---------- */
-.navwrap{position:fixed;top:0;left:0;right:0;z-index:120;padding:9px;transition:transform .45s var(--ease)}
-.navwrap.hide{transform:translateY(-120%)}
-@media(min-width:640px){.navwrap{padding:13px}}
-.navbar{max-width:1400px;margin:0 auto;background:var(--cream);border-radius:999px;padding:5px 5px 5px 6px;display:flex;align-items:center;justify-content:space-between;transition:box-shadow .35s}
-.navwrap.scrolled .navbar{box-shadow:0 6px 30px rgba(20,20,20,.16)}
-.nav-left{display:flex;align-items:center;gap:26px}
-.nav-chip{background:var(--char);border-radius:999px;padding:10px 19px;display:flex;align-items:center}
-.nav-word{font-weight:800;font-size:13px;letter-spacing:.13em;color:var(--cream);white-space:nowrap}
-.nav-word em{font-style:normal;color:var(--gold)}
-.nav-links{display:none;align-items:center;gap:26px}
-@media(min-width:900px){.nav-links{display:flex}}
-.nav-links a{font-size:13.5px;color:var(--char);transition:color .3s;position:relative}
-.nav-links a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--gold);transition:width .35s var(--ease)}
-.nav-links a:hover::after{width:100%}
-.nav-right{display:none;align-items:center;gap:16px}
-@media(min-width:900px){.nav-right{display:flex}}
-.nav-note{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-faint)}
-.menu-btn{display:inline-flex;align-items:center;gap:9px;background:var(--char);color:var(--cream);border:none;border-radius:999px;padding:11px 18px;font-family:var(--sans);font-size:12.5px;font-weight:500;cursor:pointer}
-@media(min-width:900px){.menu-btn{display:none}}
-.menu-btn span{display:block;width:14px;height:1px;background:var(--gold);position:relative}
-.menu-btn span::before,.menu-btn span::after{content:'';position:absolute;left:0;width:14px;height:1px;background:var(--gold)}
-.menu-btn span::before{top:-4px}.menu-btn span::after{top:4px}
-
-/* ---------- MOBILE SHEET ---------- */
+@keyframes hRise{to{transform:translateY(0)}}@keyframes hFill{to{width:100%}}@keyframes hFade{to{opacity:1}}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--char:#141414;--char-2:#1B1B19;--gold:#C8A86B;--gold-dk:#8A6A2E;--cream:#F3F0E8;--line:#E4DFD2;--white:#fff;--text:#141414;--text-mid:#5D5C53;--text-faint:#8D8C81;
+--mono:'IBM Plex Mono',ui-monospace,monospace;--sans:'Poppins',-apple-system,BlinkMacSystemFont,sans-serif;--ease-out:cubic-bezier(.22,1,.36,1);
+--cut:polygon(0 0,calc(100% - var(--c,30px)) 0,100% var(--c,30px),100% 100%,0 100%);
+--corr:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 3px,transparent 3px 18px),#141414}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--text);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+.wrap{max-width:1360px;margin:0 auto;padding:0 32px}
+.dot{color:var(--gold);font-style:normal}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dk)}
+h1,h2,h3{font-weight:700;letter-spacing:-.04em;line-height:1}
+h2.big{font-size:clamp(38px,5vw,64px)}
+.cut{clip-path:var(--cut)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;font:600 15px/1 var(--sans);border:0;cursor:pointer;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);transition:transform .3s var(--ease-out),background .3s,color .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn .roll{display:inline-block;overflow:hidden;height:1.1em}.btn .roll i{display:block;font-style:normal}.btn .roll b{display:block;font-weight:600}
+.btn .ar{display:inline-block;transition:transform .3s var(--ease-out)}.btn:hover .ar{transform:translate(3px,-3px)}
+.btn-gold{background:var(--gold);color:var(--char)}.btn-gold:hover{background:#d6b97f}
+.btn-dark{background:var(--corr);color:#fff}.btn-dark:hover{color:var(--gold)}
+.btn-ghost{background:rgba(255,255,255,.06);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+/* progress */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);z-index:120}
+/* nav */
+.navwrap{position:fixed;top:14px;left:0;right:0;z-index:100;transition:transform .45s var(--ease-out)}
+.navwrap.hide{transform:translateY(-130%)}
+.navbar{max-width:1360px;margin:0 auto;padding:0 32px}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:20px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);padding:10px 10px 10px 12px;--c:18px;clip-path:var(--cut);transition:box-shadow .3s}
+.navwrap.scrolled .navin{box-shadow:0 10px 30px -14px rgba(20,20,20,.35)}
+.nav-left{display:flex;align-items:center;gap:36px}
+.nav-chip{background:var(--char);color:#fff;padding:10px 16px;font-weight:700;letter-spacing:.12em;font-size:15px}
+.nav-word em,.foot-word em{color:var(--gold);font-style:normal}
+.nav-links{display:flex;gap:30px;font-weight:500;font-size:15px}.nav-links a{position:relative}.nav-links a:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s}.nav-links a:hover:after{transform:scaleX(1)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-note{background:var(--cream);padding:10px 14px;font-size:14px;font-weight:500;white-space:nowrap}.nav-note:before{content:"● ";color:#2E7D4F}
+.nav-right .btn{padding:13px 20px}
+.menu-btn{display:none;background:var(--char);color:#fff;border:0;font:600 14px var(--sans);padding:11px 16px;cursor:pointer}
+/* sheet */
 .sheet-layer{position:fixed;inset:0;z-index:200;pointer-events:none}
-.sheet-layer.open{pointer-events:auto}
-.sheet-bd{position:absolute;inset:0;background:rgba(0,0,0,.62);opacity:0;transition:opacity .45s}
-.sheet-layer.open .sheet-bd{opacity:1}
-.sheet{position:absolute;top:0;right:0;bottom:0;width:min(88vw,380px);background:var(--char);transform:translateX(101%);transition:transform .55s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column;padding:26px 24px 30px}
-.sheet-layer.open .sheet{transform:translateX(0)}
-.sheet-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:38px}
-.sheet-close{background:none;border:none;color:var(--cream);font-size:26px;cursor:pointer;line-height:1;padding:4px 8px}
-.sheet-nav{display:flex;flex-direction:column;gap:2px;flex:1}
-.sheet-nav a{font-size:27px;font-weight:600;color:var(--cream);padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center}
-.sheet-nav a i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:.2em}
-.sheet-foot{margin-top:26px;display:flex;flex-direction:column;gap:12px}
-.sheet-foot .btn{justify-content:space-between;width:100%}
-
-/* ---------- HERO ---------- */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--char)}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,20,20,.72) 0%,rgba(20,20,20,.32) 34%,rgba(20,20,20,.55) 68%,rgba(20,20,20,.95) 100%)}
-/* standing-seam ribbing — the material, as texture */
-.hero-seam{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.5;
-  background:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 62px)}
-.hero-inner{position:relative;z-index:3;width:100%;padding-bottom:54px;padding-top:130px}
-.hero-label{font-family:var(--mono);font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;opacity:0;animation:up .9s var(--ease-out) .1s forwards}
-.hero h1{font-size:clamp(42px,8.4vw,104px);font-weight:700;line-height:.98;letter-spacing:-.035em;color:var(--cream);max-width:16ch;margin-bottom:30px}
-.hero h1 .ln{display:block;overflow:hidden}
-.hero h1 .ln>span{display:block;transform:translateY(110%);animation:lnUp .95s var(--ease-out) forwards}
-.hero h1 .ln:nth-child(1)>span{animation-delay:.16s}
-.hero h1 .ln:nth-child(2)>span{animation-delay:.26s}
-.hero h1 .ln:nth-child(3)>span{animation-delay:.36s}
-.hero h1 em{font-style:italic;font-weight:600;color:var(--gold)}
-.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:13px;opacity:0;animation:up .9s var(--ease-out) .52s forwards}
-.hero-badge{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.08);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:9px 15px}
-.hero-badge b{font-size:12px;font-weight:500;color:var(--cream)}
-.hero-badge i{font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--char);background:var(--gold);border-radius:999px;padding:3px 8px}
-@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-@keyframes lnUp{to{transform:translateY(0)}}
-
-/* ---------- LEDGER ---------- */
-.ledger{background:var(--char-2);border-top:1px solid rgba(255,255,255,.07)}
-.ledger-in{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,.07)}
-@media(min-width:860px){.ledger-in{grid-template-columns:repeat(4,1fr)}}
-.lcell{background:var(--char-2);padding:26px 22px 24px;display:flex;flex-direction:column;gap:7px}
-@media(min-width:640px){.lcell{padding:32px 30px 30px}}
-.lnum{font-size:34px;font-weight:700;letter-spacing:-.03em;color:var(--gold);line-height:1}
-.llab{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.42);line-height:1.6}
-
-/* ---------- SECTION SHELL ---------- */
-.sec{padding:78px 0}
-@media(min-width:768px){.sec{padding:110px 0}}
-.sec-dark{background:var(--char);color:var(--cream)}
-.sec-cream2{background:var(--cream-2)}
-.badge-row{display:flex;align-items:center;gap:13px;margin-bottom:26px}
-.badge-num{width:27px;height:27px;border-radius:999px;background:var(--gold);color:var(--char);font-family:var(--mono);font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.badge-lab{font-family:var(--mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--text-faint)}
-.sec-dark .badge-lab{color:rgba(255,255,255,.4)}
-h2.big{font-size:clamp(32px,5.6vw,62px);font-weight:700;line-height:1.04;letter-spacing:-.032em;max-width:17ch}
-h2.big em{font-style:italic;font-weight:600;color:var(--gold)}
-.lead{font-size:16px;line-height:1.75;color:var(--text-mid);max-width:58ch;font-weight:300}
-.sec-dark .lead{color:rgba(255,255,255,.62)}
-
-/* ---------- ABOUT ---------- */
-.about-grid{display:grid;gap:44px;margin-top:34px}
-@media(min-width:960px){.about-grid{grid-template-columns:1.05fr .95fr;gap:70px;align-items:start}}
-.pillars{display:flex;flex-direction:column;margin-top:34px}
-.pillar{padding:22px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
-.pillar:last-child{border-bottom:1px solid var(--line)}
-.pillar-k{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:.2em;padding-top:4px}
-.pillar h4{font-size:16px;font-weight:600;margin-bottom:4px}
-.pillar p{font-size:13.5px;color:var(--text-mid);font-weight:300;line-height:1.65}
-
-/* ---------- SERVICES ---------- */
-.svc{display:flex;flex-direction:column;margin-top:38px;border-top:1px solid rgba(255,255,255,.1)}
-.svc-row{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:26px 0;border-bottom:1px solid rgba(255,255,255,.1);align-items:start;transition:background .4s}
-@media(min-width:900px){.svc-row{grid-template-columns:64px 1.1fr 1.4fr 190px;gap:26px;align-items:center;padding:30px 0}}
-.svc-row:hover{background:rgba(255,255,255,.025)}
-.svc-n{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.2em;padding-top:4px}
-@media(min-width:900px){.svc-n{padding-top:0}}
-.svc-t{font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--cream);line-height:1.2}
-@media(min-width:900px){.svc-t{font-size:25px}}
-.svc-d{font-size:13.5px;color:rgba(255,255,255,.56);font-weight:300;line-height:1.7;grid-column:1/-1}
-@media(min-width:900px){.svc-d{grid-column:auto}}
-.svc-img{grid-column:1/-1;margin-top:6px;border-radius:6px;overflow:hidden;aspect-ratio:16/9}
-@media(min-width:900px){.svc-img{grid-column:auto;margin-top:0;aspect-ratio:16/10}}
-.svc-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.svc-row:hover .svc-img img{transform:scale(1.05)}
-
-/* ---------- CREW ---------- */
-.crew{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:38px}
-@media(min-width:700px){.crew{grid-template-columns:repeat(3,1fr);gap:18px}}
-@media(min-width:1080px){.crew{grid-template-columns:repeat(4,1fr)}}
-.mate{background:var(--white);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
-.mate-img{aspect-ratio:4/5;overflow:hidden;background:var(--cream-2)}
-.mate-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
-.mate:hover .mate-img img{transform:scale(1.04)}
-.mate-b{padding:15px 15px 17px}
-.mate-r{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
-.mate-n{font-size:15px;font-weight:600;letter-spacing:-.01em}
-
-/* ---------- REVIEWS ---------- */
-.rev{display:grid;gap:14px;margin-top:38px}
-@media(min-width:760px){.rev{grid-template-columns:repeat(2,1fr);gap:18px}}
-@media(min-width:1100px){.rev{grid-template-columns:repeat(3,1fr)}}
-.quote{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:26px 24px;display:flex;flex-direction:column;gap:16px}
-.quote-mk{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--gold)}
-.quote p{font-size:14px;line-height:1.75;color:var(--text-mid);font-weight:300;flex:1}
-.quote cite{font-style:normal;font-size:12px;font-weight:600;color:var(--text)}
-.quote cite span{display:block;font-weight:300;color:var(--text-faint);font-size:11.5px;margin-top:2px}
-
-/* ---------- FAQ ---------- */
-.faq{margin-top:34px;border-top:1px solid var(--line)}
-.fq{border-bottom:1px solid var(--line)}
-.fq-q{width:100%;background:none;border:none;text-align:left;cursor:pointer;padding:22px 44px 22px 0;font-family:var(--sans);font-size:16px;font-weight:500;color:var(--text);position:relative;line-height:1.45}
-.fq-q::after{content:'';position:absolute;right:6px;top:50%;width:11px;height:1px;background:var(--gold);transform:translateY(-50%)}
-.fq-q::before{content:'';position:absolute;right:11px;top:50%;width:1px;height:11px;background:var(--gold);transform:translateY(-50%);transition:transform .35s var(--ease)}
-.fq.open .fq-q::before{transform:translateY(-50%) rotate(90deg)}
-.fq-a{max-height:0;overflow:hidden;transition:max-height .45s var(--ease)}
-.fq-a p{font-size:14px;line-height:1.75;color:var(--text-mid);font-weight:300;padding-bottom:24px;max-width:64ch}
-.fq-a a{color:var(--gold);font-weight:500}
-
-/* ---------- CONTACT / FORM ---------- */
-.contact-grid{display:grid;gap:44px;margin-top:36px}
-@media(min-width:1000px){.contact-grid{grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}}
-.cinfo{display:flex;flex-direction:column;gap:0}
-.crow{padding:20px 0;border-top:1px solid rgba(255,255,255,.11)}
-.crow:last-child{border-bottom:1px solid rgba(255,255,255,.11)}
-.crow-k{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:7px}
-.crow-v{font-size:19px;font-weight:600;color:var(--cream);letter-spacing:-.01em}
-.crow-v a:hover{color:var(--gold)}
-.crow-s{font-size:13px;color:rgba(255,255,255,.5);font-weight:300;margin-top:5px;line-height:1.6}
-.form-card{background:var(--cream);border-radius:10px;padding:28px 24px 30px}
-@media(min-width:640px){.form-card{padding:34px 32px 36px}}
-.form-head{margin-bottom:22px}
-.form-head h3{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
-.form-head p{font-size:13.5px;color:var(--text-mid);font-weight:300;line-height:1.65}
-.fgrid{display:grid;gap:14px}
-@media(min-width:600px){.fgrid.two{grid-template-columns:1fr 1fr}}
-.field{display:flex;flex-direction:column;gap:6px}
-.field label{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint)}
-.field input,.field select,.field textarea{font-family:var(--sans);font-size:14.5px;color:var(--text);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:12px 14px;transition:border-color .3s,box-shadow .3s;width:100%}
-.field textarea{resize:vertical;min-height:104px;line-height:1.6}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
-.form-actions{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
-.form-note{font-size:11.5px;color:var(--text-faint);font-weight:300}
-#formStatus{display:none;padding:13px 15px;border-radius:6px;font-size:13.5px;margin-top:15px;line-height:1.6}
-
-/* ---------- CTA BAND ---------- */
-.band{background:var(--gold);padding:64px 0}
-@media(min-width:768px){.band{padding:84px 0}}
-.band-in{display:flex;flex-direction:column;gap:26px}
-@media(min-width:900px){.band-in{flex-direction:row;justify-content:space-between;align-items:flex-end}}
-.band h2{font-size:clamp(30px,5vw,54px);font-weight:700;line-height:1.05;letter-spacing:-.03em;color:var(--char);max-width:15ch}
-.band h2 em{font-style:italic;font-weight:600;color:var(--white)}
-.band p{font-size:14.5px;color:rgba(20,20,20,.72);font-weight:300;max-width:44ch;margin-top:14px;line-height:1.7}
-
-/* ---------- FOOTER ---------- */
-.foot{background:var(--char);color:var(--cream);padding:56px 0 30px}
-.foot-top{display:grid;gap:34px;padding-bottom:34px}
-@media(min-width:800px){.foot-top{grid-template-columns:1.4fr 1fr 1fr;gap:44px}}
-.foot-word{font-weight:800;font-size:15px;letter-spacing:.14em;margin-bottom:13px}
-.foot-word em{font-style:normal;color:var(--gold)}
-.foot p{font-size:13px;color:rgba(255,255,255,.5);font-weight:300;line-height:1.75;max-width:38ch}
-.foot h5{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
-.foot ul{list-style:none;display:flex;flex-direction:column;gap:9px}
-.foot ul a{font-size:13.5px;color:rgba(255,255,255,.66);transition:color .3s}
-.foot ul a:hover{color:var(--gold)}
-.foot-btm{padding-top:22px;border-top:1px solid rgba(255,255,255,.09);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
-.foot-btm span{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.32)}
-.foot-btm a{color:rgba(255,255,255,.42)}
-.foot-btm a:hover{color:var(--gold)}
-
-/* ---------- MOBILE CALL BAR ---------- */
-.callbar{position:fixed;left:0;right:0;bottom:0;z-index:110;background:var(--char);border-top:1px solid rgba(255,255,255,.1);padding:9px 14px;display:flex;gap:9px;transform:translateY(102%);transition:transform .45s var(--ease)}
-.callbar.show{transform:translateY(0)}
-@media(min-width:900px){.callbar{display:none}}
-.callbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;padding:12px;font-size:13px;font-weight:600}
-.cb-call{background:var(--gold);color:var(--char)}
-.cb-quote{background:rgba(255,255,255,.1);color:var(--cream)}
-@media(max-width:899px){body{padding-bottom:0}}
-
-/* ---------- REVEAL ---------- */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .85s var(--ease-out),transform .85s var(--ease-out)}
-.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .rv{opacity:1;transform:none}
-  .hero h1 .ln>span{transform:none}
-  .hero-label,.hero-cta{opacity:1}
-}
-/* ============================================================
-   INNER PAGE COMPONENTS
-   ============================================================ */
-
-/* ---------- PAGE HEADER (inner pages) ---------- */
-.phead{position:relative;background:var(--char);color:var(--cream);padding:150px 0 66px;overflow:hidden}
-@media(min-width:768px){.phead{padding:180px 0 86px}}
-.phead-seam{position:absolute;inset:0;pointer-events:none;opacity:.55;
-  background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 62px)}
-.phead-in{position:relative;z-index:2}
-.phead .eyebrow{margin-bottom:20px;display:block}
-.phead h1{font-size:clamp(38px,7vw,80px);font-weight:700;line-height:1.02;letter-spacing:-.035em;max-width:15ch}
-.phead h1 em{font-style:italic;font-weight:600;color:var(--gold)}
-.phead .lead{margin-top:22px;color:rgba(255,255,255,.62)}
-.phead-cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.crumb{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.32);margin-bottom:26px;display:flex;gap:9px;align-items:center}
-.crumb a{color:rgba(255,255,255,.45)}
-.crumb a:hover{color:var(--gold)}
-
-/* ---------- SERVICE DETAIL BLOCKS ---------- */
-.sblocks{display:flex;flex-direction:column;gap:0;margin-top:38px}
-.sblock{display:grid;gap:22px;padding:38px 0;border-top:1px solid var(--line)}
-.sblock:last-child{border-bottom:1px solid var(--line)}
-@media(min-width:900px){
-  .sblock{grid-template-columns:58px 1fr 1fr;gap:34px;align-items:start;padding:46px 0}
-  .sblock.flip .sb-media{order:-1}
-}
-.sb-n{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--gold)}
-.sb-body h3{font-size:26px;font-weight:600;letter-spacing:-.025em;line-height:1.15;margin-bottom:12px}
-@media(min-width:768px){.sb-body h3{font-size:30px}}
-.sb-body p{font-size:14.5px;line-height:1.75;color:var(--text-mid);font-weight:300;max-width:52ch}
-.sb-list{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:9px}
-.sb-list li{font-size:13.5px;color:var(--text-mid);font-weight:300;padding-left:20px;position:relative;line-height:1.55}
-.sb-list li::before{content:'';position:absolute;left:0;top:9px;width:9px;height:1px;background:var(--gold)}
-.sb-media{border-radius:8px;overflow:hidden;background:var(--cream-2);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
-.sb-media img{width:100%;height:100%;object-fit:cover}
-.sb-ph{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-faint);text-align:center;padding:20px}
-
-/* ---------- CREDENTIALS STRIP ---------- */
-.creds{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:34px}
-@media(min-width:760px){.creds{grid-template-columns:repeat(3,1fr)}}
-.cred{background:var(--white);padding:24px 22px;display:flex;flex-direction:column;gap:7px}
-.cred-k{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-faint)}
-.cred-v{font-size:21px;font-weight:700;letter-spacing:-.02em;color:var(--text)}
-.sec-dark .creds{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.1)}
-.sec-dark .cred{background:var(--char-2)}
-.sec-dark .cred-k{color:rgba(255,255,255,.4)}
-.sec-dark .cred-v{color:var(--cream)}
-
-/* ---------- NUMBERED VALUE ROWS ---------- */
-.vrows{margin-top:34px;border-top:1px solid var(--line)}
-.vrow{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:24px 0;border-bottom:1px solid var(--line);align-items:start}
-@media(min-width:840px){.vrow{grid-template-columns:58px 300px 1fr;gap:30px;align-items:baseline}}
-.vrow-n{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--gold)}
-.vrow h4{font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
-.vrow p{font-size:13.5px;color:var(--text-mid);font-weight:300;line-height:1.7;grid-column:1/-1;max-width:56ch}
-@media(min-width:840px){.vrow p{grid-column:auto}}
-.sec-dark .vrows,.sec-dark .vrow{border-color:rgba(255,255,255,.1)}
-.sec-dark .vrow h4{color:var(--cream)}
-.sec-dark .vrow p{color:rgba(255,255,255,.56)}
-
-/* ---------- PROCESS TRACK ---------- */
-.track{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:34px}
-@media(min-width:640px){.track{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1040px){.track{grid-template-columns:repeat(5,1fr)}}
-.tstep{background:var(--white);padding:26px 22px;display:flex;flex-direction:column;gap:9px;position:relative}
-.tstep-n{width:26px;height:26px;border-radius:999px;background:var(--char);color:var(--gold);font-family:var(--mono);font-size:10px;display:flex;align-items:center;justify-content:center}
-.tstep h4{font-size:15px;font-weight:600;letter-spacing:-.01em}
-.tstep p{font-size:12.5px;color:var(--text-mid);font-weight:300;line-height:1.65}
-.sec-dark .track{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.1)}
-.sec-dark .tstep{background:var(--char-2)}
-.sec-dark .tstep h4{color:var(--cream)}
-.sec-dark .tstep p{color:rgba(255,255,255,.5)}
-.sec-dark .tstep-n{background:var(--gold);color:var(--char)}
-
-/* ---------- URGENCY CARDS (emergency) ---------- */
-.ucards{display:grid;gap:14px;margin-top:34px}
-@media(min-width:800px){.ucards{grid-template-columns:repeat(3,1fr);gap:18px}}
-.ucard{background:var(--char-2);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:28px 24px;display:flex;flex-direction:column;gap:11px}
-.ucard-n{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--gold)}
-.ucard h4{font-size:19px;font-weight:600;color:var(--cream);letter-spacing:-.015em}
-.ucard p{font-size:13.5px;color:rgba(255,255,255,.56);font-weight:300;line-height:1.7}
-
-/* ---------- PROJECT GRID ---------- */
-.pgrid{display:grid;gap:16px;margin-top:38px}
-@media(min-width:720px){.pgrid{grid-template-columns:repeat(2,1fr);gap:20px}}
-.pcard{background:var(--white);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
-.pcard-img{aspect-ratio:16/10;background:var(--cream-2);overflow:hidden;display:flex;align-items:center;justify-content:center}
-.pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.pcard:hover .pcard-img img{transform:scale(1.04)}
-.pcard-b{padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px}
-.pcard-k{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-.pcard h3{font-size:19px;font-weight:600;letter-spacing:-.018em}
-.pcard p{font-size:13.5px;color:var(--text-mid);font-weight:300;line-height:1.7}
-
-/* ---------- PROSE (privacy) ---------- */
-.prose{max-width:70ch;margin-top:30px}
-.prose h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:34px 0 12px}
-.prose h2:first-child{margin-top:0}
-.prose p{font-size:14.5px;line-height:1.8;color:var(--text-mid);font-weight:300;margin-bottom:14px}
-.prose ul{margin:0 0 16px 0;padding-left:0;list-style:none}
-.prose li{font-size:14.5px;line-height:1.8;color:var(--text-mid);font-weight:300;padding-left:20px;position:relative;margin-bottom:7px}
-.prose li::before{content:'';position:absolute;left:0;top:13px;width:9px;height:1px;background:var(--gold)}
-.prose a{color:var(--gold);font-weight:500}
-.prose-meta{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-faint);padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:30px}
-
-
-/* featured project */
-.feat{display:grid;gap:34px;margin-top:34px}
-@media(min-width:960px){.feat{grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}}
-.feat-list{list-style:none;margin-top:26px;border-top:1px solid var(--line)}
-.feat-list li{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
-.feat-list span{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--text-faint);padding-top:4px}
-.feat-imgs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.feat-imgs img{width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:8px;display:block}
-.feat-imgs img:last-child{margin-top:40px}
-.quote-mk.st{font-family:var(--sans);font-size:17px;letter-spacing:4px;color:var(--gold)}
-.qbig{font-size:22px!important;font-weight:600;line-height:1.3!important;color:var(--text)!important;letter-spacing:-.01em}
-.quote-cta{background:var(--char);border-color:var(--char);color:var(--cream)}
-.quote-cta .quote-mk{color:var(--gold)}
-.quote-cta p{color:rgba(242,242,240,.75)}
-.quote-cta .btn{align-self:flex-start;margin-top:auto}
-/* mobile: swipe rows instead of long stacks */
-@media(max-width:699px){
-  .crew,.rev{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:-20px;margin-right:-20px;padding:0 20px 6px;scrollbar-width:none}
-  .crew::-webkit-scrollbar,.rev::-webkit-scrollbar{display:none}
-  .crew>.mate{flex:0 0 58%;scroll-snap-align:start}
-  .rev>.quote{flex:0 0 84%;scroll-snap-align:start}
-  .feat-imgs img:last-child{margin-top:24px}
-}
-
-/* ===== Latitude polish layer ===== */
-.hero,.sec-dark,.phead,.foot,.band{position:relative;isolation:isolate}
-.sec-dark:before,.phead:before,.foot:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 50% at 85% 0%,rgba(200,168,107,.13),transparent 70%),radial-gradient(40% 40% at 0% 100%,rgba(200,168,107,.07),transparent 70%)}
-.sec-dark:after,.phead:after,.hero:after,.band:after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.sec-dark>*,.phead>*,.band>*{position:relative;z-index:1}
-.quote,.mate,.pcard,.ucard,.tstep,.form-card,.pillar{transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out),border-color .3s}
-.quote:hover,.mate:hover,.pcard:hover{transform:translateY(-4px);box-shadow:0 24px 44px -26px rgba(20,20,20,.45);border-color:rgba(200,168,107,.55)}
-.ucard:hover{transform:translateY(-4px);border-color:rgba(200,168,107,.5)}
-.mate-img,.pcard-img,.svc-img{overflow:hidden}
-.mate-img img,.pcard-img img,.svc-img img{transition:transform 1s var(--ease-out)}
-.mate:hover .mate-img img,.pcard:hover .pcard-img img,.svc-row:hover .svc-img img{transform:scale(1.06)}
-.svc-row:hover{background:linear-gradient(90deg,rgba(200,168,107,.07),transparent 70%)}
-.form-card{box-shadow:0 30px 60px -30px rgba(0,0,0,.6),0 0 0 1px rgba(200,168,107,.35);border-top:3px solid var(--gold)}
-.big em,h1 em{background:linear-gradient(100deg,#C8A86B 10%,#E3CB97 45%,#AB8B4E 90%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.sheet-bd{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .35s}
+.sheet{position:absolute;right:0;top:0;bottom:0;width:min(420px,88vw);background:var(--char);color:#fff;padding:26px;transform:translateX(100%);transition:transform .45s var(--ease-out);display:flex;flex-direction:column}
+.sheet-layer.open{pointer-events:auto}.sheet-layer.open .sheet-bd{opacity:1}.sheet-layer.open .sheet{transform:none}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;font-weight:700;letter-spacing:.12em}
+.sheet-close{background:none;border:0;color:#fff;font-size:34px;cursor:pointer}
+.sheet-nav{margin-top:40px;display:flex;flex-direction:column}.sheet-nav a{font-size:30px;font-weight:700;letter-spacing:-.03em;padding:12px 0;border-bottom:1px solid #2c2c29;display:flex;justify-content:space-between;align-items:center}
+.sheet-nav i{font:500 12px var(--mono);color:var(--gold);font-style:normal}.sheet-foot{margin-top:auto}
+/* hero */
+.hero{padding:96px 0 0}
+.hero-box{position:relative;height:min(820px,88vh);min-height:600px;--c:64px;clip-path:var(--cut);overflow:hidden;color:#fff;background:#141414}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;will-change:transform}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,20,20,.9),rgba(20,20,20,.55) 50%,rgba(20,20,20,.12))}
+.hero-in{position:absolute;left:64px;right:64px;top:50%;transform:translateY(-50%);max-width:760px}
+.pill{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:8px 16px;font-size:14px}.pill:before{content:"● ";color:var(--gold)}
+.hero h1{font-size:clamp(48px,7vw,96px);line-height:.98;letter-spacing:-.045em;margin:26px 0 22px}
+.hero p.sub{font-size:19px;color:#e7e5dc;max-width:32em;margin-bottom:32px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-rev{position:absolute;right:28px;bottom:28px;background:#fff;color:var(--char);--c:30px;clip-path:var(--cut);padding:20px 22px;width:310px}
+.stars{color:var(--gold);letter-spacing:3px}.hero-rev b{display:block;font-size:17px;margin:6px 0 2px}.hero-rev small{font-size:13px;color:var(--text-mid)}
+.scrollcue{position:absolute;left:64px;bottom:30px;font:500 11px var(--mono);letter-spacing:.24em;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:12px}
+.scrollcue:after{content:"";width:46px;height:1px;background:var(--gold);transform-origin:left;animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleX(0)}60%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+/* line reveal */
+.ln{display:block;overflow:hidden;padding-bottom:.06em}.ln>span{display:block;transform:translateY(105%);transition:transform 1.05s var(--ease-out);transition-delay:calc(var(--k)*.1s + var(--d,0s))}
+.in .ln>span,.ln.in>span{transform:none}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.stat{background:var(--cream);border-top:4px solid var(--gold);--c:30px;clip-path:var(--cut);padding:24px}
+.stat b{display:block;font-size:46px;line-height:1.1;letter-spacing:-.03em}.stat>span{font-size:14px;color:var(--text-mid)}
+.stat.dk{background:var(--corr);color:#fff;border:0}.stat.dk b{color:var(--gold)}.stat.dk>span{color:#cfcabd}
 /* ribbon */
-.ribbon{background:var(--gold);color:var(--char);overflow:hidden;white-space:nowrap;padding:15px 0;border-top:1px solid rgba(0,0,0,.1)}
-.ribbon-t{display:inline-flex;gap:38px;animation:ribbon 38s linear infinite;font-weight:600;font-size:15px;letter-spacing:-.01em}
-.ribbon-t span:after{content:'\2726';margin-left:38px;font-size:11px;opacity:.55}
-@keyframes ribbon{to{transform:translateX(-50%)}}
-/* about collage */
-.collage{position:relative;margin-top:36px;height:450px}
-.collage img{position:absolute;object-fit:cover;border-radius:8px;box-shadow:0 30px 50px -30px rgba(20,20,20,.55)}
-.collage .c1{left:0;top:0;width:58%;height:380px;object-position:center 30%}
-.collage .c2{right:0;bottom:-20px;width:52%;height:250px;border:6px solid var(--cream)}
-.collage .stamp{position:absolute;left:6%;bottom:18px;background:var(--char);color:var(--cream);border-radius:999px;padding:12px 18px;font-size:13px;font-weight:500;display:flex;gap:10px;align-items:center}
-.collage .stamp b{color:var(--gold);font-weight:700;font-size:16px}
-@media(max-width:700px){.collage{height:340px}.collage .c1{height:230px}.collage .c2{height:200px}}
-/* photo band */
-.pband{position:relative;min-height:560px;display:flex;align-items:flex-end;color:var(--cream);background:#141414 url(sal-roofing-team-group.jpg) center 58%/cover no-repeat;background-attachment:fixed}
-@media(max-width:900px){.pband{background-attachment:scroll;min-height:460px}}
-.pband:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,20,.15) 20%,rgba(20,20,20,.92))}
-.pband .wrap{position:relative;padding-top:80px;padding-bottom:70px;width:100%}
-.pband h2{font-size:clamp(36px,6vw,78px);font-weight:700;line-height:1;letter-spacing:-.035em;max-width:13ch;margin:14px 0 24px}
-.pband h2 em{font-style:italic;font-weight:600;color:var(--gold)}
-/* steps */
-.steps3{display:grid;gap:14px;margin-top:38px;counter-reset:s}
-@media(min-width:860px){.steps3{grid-template-columns:repeat(3,1fr);gap:18px}}
-.step3{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:28px 26px 30px;position:relative;overflow:hidden}
-.step3 i{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--gold-dk)}
-.step3 h4{font-size:21px;font-weight:600;letter-spacing:-.02em;margin:10px 0 8px}
-.step3 p{color:var(--text-mid);font-size:15px}
-.step3 b.n{position:absolute;right:16px;top:-6px;font-size:110px;font-weight:700;color:rgba(200,168,107,.14);line-height:1}
-@media(prefers-reduced-motion:reduce){.ribbon-t{animation:none}}
+.ribbon{margin-top:16px;background:var(--gold);color:var(--char);overflow:hidden;white-space:nowrap;padding:16px 0}
+.ribbon-t{display:inline-flex;will-change:transform}.ribbon-t span{font-weight:700;font-size:22px;letter-spacing:-.02em;padding:0 26px;display:inline-flex;align-items:center;gap:52px}.ribbon-t span:after{content:"✦";font-size:14px}
+/* sections */
+.sec{padding:120px 0}
+.sec-head{text-align:center;max-width:900px;margin:0 auto 50px}.sec-head .eyebrow{display:block;margin-bottom:14px}
+.svc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.svc4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.tile{position:relative;display:block;overflow:hidden;color:#fff;--c:44px;clip-path:var(--cut);background:#222}
+.svc3 .tile{height:460px}.svc4 .tile{height:300px;--c:30px}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}.tile:hover img{transform:scale(1.07)}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,20,0) 35%,rgba(20,20,20,.85))}
+.tile .tx{position:absolute;left:24px;right:80px;bottom:22px;z-index:2}.tile h3{font-size:32px;letter-spacing:-.03em}.svc4 .tile h3{font-size:22px}.tile p{font-size:14px;color:#e7e5dc;margin-top:4px}
+.tag{position:absolute;top:16px;left:16px;z-index:2;background:var(--gold);color:var(--char);font:600 12px var(--mono);padding:5px 8px}
+.go{position:absolute;right:0;bottom:0;z-index:2;width:56px;height:56px;background:var(--gold);color:var(--char);display:grid;place-items:center;font-size:20px;transition:background .3s}.tile:hover .go{background:#fff}
+.tile.dark{background:var(--corr);display:flex;flex-direction:column;justify-content:flex-end;padding:24px}.tile.dark:after{display:none}
+.tile.dark h3{font-size:26px}.tile.dark p{color:#cfcabd}.tile.dark .more{color:var(--gold);font-weight:700;font-size:18px;margin-top:14px}
+.tile.dark .live{position:absolute;top:20px;left:20px;font-size:12px;background:rgba(255,255,255,.08);padding:5px 10px}.tile.dark .live:before{content:"● ";color:#3fbf6f}
+/* featured */
+.feat{position:relative;height:640px;--c:64px;clip-path:var(--cut);overflow:hidden;color:#fff}
+.feat .par{position:absolute;left:0;right:0;top:-12%;height:124%;will-change:transform}.feat .par img{width:100%;height:100%;object-fit:cover}
+.feat .wipe{position:absolute;inset:0;clip-path:inset(0 100% 0 0)}.feat .wipe img{width:100%;height:100%;object-fit:cover}
+.feat .base{filter:grayscale(1) brightness(.55)}
+.feat:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,20,.55),rgba(20,20,20,.15) 40%,rgba(20,20,20,.85))}
+.feat-top{position:absolute;left:40px;top:40px;z-index:2}.feat-top h2{font-size:clamp(36px,4.5vw,60px)}
+.feat-btm{position:absolute;left:40px;right:40px;bottom:36px;z-index:2;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end}
+.feat-btm h3{font-size:34px}.feat-btm p{color:#e7e5dc;margin-top:8px;max-width:34em}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.3)}.facts div{padding-top:12px}.facts small{display:block;font-size:12px;color:#cfcabd}.facts b{font-size:15px}
+.feat .btn{margin-top:22px}
+/* crew */
+.crewsec{background:var(--cream)}
+.crew-top{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:56px}
+.crew-photo{position:relative;height:520px;--c:44px;clip-path:var(--cut);overflow:hidden}.crew-photo .par{position:absolute;left:0;right:0;top:-12%;height:124%}.crew-photo img{width:100%;height:100%;object-fit:cover}
+.crew-top .lead{font-size:18px;color:var(--text-mid);margin:22px 0 26px;max-width:34em}
+.pts{display:grid;gap:10px}.pts div{background:#fff;padding:16px 18px;display:flex;gap:14px;font-weight:500}.pts b{font:600 13px var(--mono);color:var(--gold-dk)}
+.crew{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.mate{flex:0 0 220px;scroll-snap-align:start;background:#fff;--c:24px;clip-path:var(--cut)}
+.mate-img{height:250px;overflow:hidden}.mate-img img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease-out)}.mate:hover .mate-img img{transform:scale(1.06)}
+.mate-b{padding:14px 16px 18px}.mate-r{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dk)}.mate-n{font-weight:700;font-size:17px;letter-spacing:-.02em}
+/* reviews */
+.rev{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
+.quote{background:var(--cream);padding:32px;--c:30px;clip-path:var(--cut);display:flex;flex-direction:column}
+.quote p{font-size:17px;margin:14px 0 20px}.quote .qbig{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.quote cite{font-style:normal;font-weight:700;margin-top:auto}.quote cite span{display:block;font-weight:400;font-size:13px;color:var(--text-mid)}
+.quote-cta{background:var(--corr);color:#fff}.quote-cta .eyebrow{color:var(--gold)}.quote-cta p{color:#cfcabd}.quote-cta .btn{align-self:flex-start;margin-top:auto}
+/* quote */
+.qsec{background:#fff}
+.qgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:stretch}
+.qleft{background:var(--cream);padding:48px;--c:44px;clip-path:var(--cut)}
+.qleft h2{margin:14px 0 28px}
+.steps{display:grid;gap:10px}.step{background:#fff;padding:18px 20px;display:flex;gap:16px;align-items:baseline}.step b{font:600 13px var(--mono);color:var(--gold-dk)}.step h4{font-size:17px;letter-spacing:-.02em}.step p{font-size:14px;color:var(--text-mid)}
+.cinfo{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:18px;font-size:15px}.cinfo small{display:block;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-faint)}.cinfo a{font-weight:600}
+.form-card{background:var(--corr);color:#fff;padding:48px;--c:64px;clip-path:var(--cut)}
+.form-card h3{font-size:34px;letter-spacing:-.03em}.form-card .fs{color:#cfcabd;margin:8px 0 26px}
+.fgrid{display:grid;gap:14px}.fgrid.two{grid-template-columns:1fr 1fr}
+.field label{display:block;font-size:12px;font-weight:600;color:#cfcabd;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:14px;font:15px var(--sans);color:#fff;background:#1f1f1d;border:1px solid #3a3a36;border-radius:0;transition:border-color .2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--gold)}
+.field textarea{height:110px;resize:vertical}.field select option{color:#141414}
+.form-actions{margin-top:20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}.form-note{font-size:13px;color:#a9a8a0}
+#formStatus{display:none;margin-top:16px;padding:14px;font-size:14px}
+/* faq */
+.faq{max-width:900px;margin:0 auto}
+.fq{border-bottom:1px solid var(--line)}.fq-q{width:100%;text-align:left;background:none;border:0;font:600 19px var(--sans);letter-spacing:-.02em;padding:22px 40px 22px 0;cursor:pointer;position:relative;color:var(--text)}
+.fq-q:after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);width:30px;height:30px;background:var(--gold);display:grid;place-items:center;font-weight:500;transition:transform .3s}
+.fq.open .fq-q:after{transform:translateY(-50%) rotate(45deg)}
+.fq-a{max-height:0;overflow:hidden;transition:max-height .4s var(--ease-out)}.fq-a p{padding:0 0 22px;color:var(--text-mid)}.fq-a a{color:var(--gold-dk);font-weight:600}
+/* band */
+.band{padding:0 0 120px}.band-in{background:var(--corr);color:#fff;--c:64px;clip-path:var(--cut);padding:56px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.band h2{font-size:clamp(30px,3.6vw,48px)}.band p{color:#cfcabd;margin-top:10px}
+/* footer */
+.foot{background:#141414;color:#cfcabd;padding:80px 0 40px}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid #2c2c29}
+.foot-word{font-weight:800;letter-spacing:.14em;font-size:22px;color:#fff;margin-bottom:14px}.foot p{max-width:34em;font-size:15px}
+.foot h5{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}.foot ul{list-style:none}.foot li{padding:4px 0;font-size:15px}.foot li a:hover{color:#fff}
+.foot-btm{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:26px;font-size:13px}.foot-btm a{color:var(--gold)}
+/* callbar */
+.callbar{display:none}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}.rv.in{opacity:1;transform:none}
+.rv.sc{transform:scale(.95)}.rv.sc.in{transform:none}
+@media(max-width:1100px){.nav-links{gap:20px}.nav-note{display:none}.svc4{grid-template-columns:1fr 1fr}.rev{grid-template-columns:1fr 1fr}.rev .quote:first-child{grid-column:1/-1}}
+@media(max-width:860px){
+.wrap,.navbar{padding:0 14px}.nav-links,.nav-right{display:none}.menu-btn{display:block}.navwrap{top:10px}
+.hero{padding-top:78px}.hero-box{--c:36px;height:auto;min-height:640px}.hero-in{left:24px;right:24px;top:auto;bottom:150px;transform:none}.hero p.sub{font-size:16px}
+.hero-rev{left:16px;right:16px;bottom:16px;width:auto;padding:14px 16px}.hero-rev b{font-size:15px}.scrollcue{display:none}
+.stats{grid-template-columns:1fr 1fr;gap:10px}.stat{padding:18px}.stat b{font-size:34px}
+.sec{padding:80px 0}h2.big{font-size:34px}.svc3,.svc4{grid-template-columns:1fr}.svc4 .tile{height:220px}.tile.dark{height:auto!important;min-height:200px;padding-top:56px}.svc3 .tile{height:340px}.tile h3{font-size:26px}
+.feat{height:auto;min-height:620px;--c:36px}.feat-top{left:22px;top:26px;right:22px}.feat-btm{left:22px;right:22px;bottom:24px;grid-template-columns:1fr;gap:16px}
+.crew-top,.qgrid{grid-template-columns:1fr}.crew-photo{height:340px}.mate{flex-basis:180px}.mate-img{height:200px}
+.rev{grid-template-columns:1fr}.qleft,.form-card{padding:28px}.fgrid.two{grid-template-columns:1fr}.cinfo{grid-template-columns:1fr}
+.band-in{padding:32px}.foot-top{grid-template-columns:1fr}
+.callbar{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:90;transform:translateY(140%);transition:transform .4s var(--ease-out)}
+.callbar.show{transform:none}.callbar a{display:block;text-align:center;background:var(--gold);color:var(--char);font-weight:700;padding:16px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+}
+@media(prefers-reduced-motion:reduce){.rv,.ln>span{opacity:1!important;transform:none!important;transition:none!important}.scrollcue:after{animation:none}}
 </style>
 </head>
 <body>
-
 <!-- HOLD -->
 <div class="hold" id="hold" aria-hidden="true">
   <div class="hold-stack">
@@ -522,213 +243,65 @@ h2.big em{font-style:italic;font-weight:600;color:var(--gold)}
 </div>
 <script>try{if(sessionStorage.getItem("salHold")){var _h=document.getElementById("hold");_h&&_h.parentNode.removeChild(_h)}else{sessionStorage.setItem("salHold","1")}}catch(e){}</script>
 
+<div class="progress" aria-hidden="true"></div>
 <!-- NAV -->
-<div class="navwrap" id="navwrap">
-  <nav class="navbar px" style="padding-left:5px;padding-right:5px">
-    <div class="nav-left">
-      <a href="/" class="nav-chip"><span class="nav-word">SAL<em>.</em>ROOFING</span></a>
-      <div class="nav-links">
-        <a href="/services">Services</a>
-        <a href="/emergency">Emergency</a>
-        <a href="/projects">Projects</a>
-        <a href="/about">About</a>
-      </div>
-    </div>
-    <div class="nav-right">
-      <span class="nav-note">24/7 · Sam</span>
-      <a href="#quote" class="btn btn-dark">
-        <span class="roll"><i><b>Get a free quote</b><b>Get a free quote</b></i></span>
-        <span class="circ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-      </a>
-    </div>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu <span></span></button>
-  </nav>
-</div>
-
+<div class="navwrap" id="navwrap"><div class="navbar"><nav class="navin">
+<div class="nav-left"><a href="/" class="nav-chip"><span class="nav-word">SAL<em>.</em>ROOFING</span></a>
+<div class="nav-links"><a href="/services">Services</a><a href="/emergency">Emergency</a><a href="/projects">Projects</a><a href="/about">About</a></div></div>
+<div class="nav-right"><span class="nav-note">24/7 emergencies</span><a href="#quote" class="btn btn-dark"><span class="roll"><i><b>Get a free quote</b></i></span> <span class="ar">↗</span></a></div>
+<button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button></nav></div></div>
 <!-- SHEET -->
-<div class="sheet-layer" id="sheetLayer">
-  <div class="sheet-bd" id="sheetBd"></div>
-  <aside class="sheet" role="dialog" aria-label="Menu">
-    <div class="sheet-top">
-      <span class="nav-word" style="color:var(--cream)">SAL<em style="color:var(--gold);font-style:normal">.</em>ROOFING</span>
-      <button class="sheet-close" id="sheetClose" aria-label="Close menu">&times;</button>
-    </div>
-    <nav class="sheet-nav">
-      <a href="/services">Services <i>01</i></a>
-      <a href="/emergency">Emergency <i>02</i></a>
-      <a href="/projects">Projects <i>03</i></a>
-      <a href="/about">About <i>04</i></a>
-      <a href="#quote">Get a quote <i>05</i></a>
-    </nav>
-    <div class="sheet-foot">
-      <a href="#quote" class="btn btn-gold">
-        <span class="roll"><i><b>Get a free quote</b><b>Get a free quote</b></i></span>
-        <span class="circ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-      </a>
-    </div>
-  </aside>
-</div>
-
+<div class="sheet-layer" id="sheetLayer"><div class="sheet-bd" id="sheetBd"></div><aside class="sheet" role="dialog" aria-label="Menu">
+<div class="sheet-top"><span class="nav-word">SAL<em>.</em>ROOFING</span><button class="sheet-close" id="sheetClose" aria-label="Close menu">&times;</button></div>
+<nav class="sheet-nav"><a href="/services">Services <i>01</i></a><a href="/emergency">Emergency <i>02</i></a><a href="/projects">Projects <i>03</i></a><a href="/about">About <i>04</i></a><a href="#quote">Get a quote <i>05</i></a></nav>
+<div class="sheet-foot"><a href="#quote" class="btn btn-gold"><span class="roll"><i><b>Get a free quote</b></i></span> <span class="ar">↗</span></a></div></aside></div>
 <!-- HERO -->
-<header class="hero">
-  <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
-    <source src="sal-roofing-hero-video-1.mp4" type="video/mp4">
-  </video>
-  <div class="hero-shade"></div>
-  <div class="hero-seam"></div>
-  <div class="hero-inner wrap px">
-    <p class="hero-label">Sydney · Eastern Suburbs &amp; Sutherland Shire</p>
-    <h1>
-      <span class="ln"><span>Metal roofs built</span></span>
-      <span class="ln"><span>for salt, storms</span></span>
-      <span class="ln"><span>and <em>Sydney sun.</em></span></span>
-    </h1>
-    <div class="hero-cta">
-      <a href="#quote" class="btn btn-gold">
-        <span class="roll"><i><b>Get a free quote</b><b>Get a free quote</b></i></span>
-        <span class="circ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-      </a>
-      <div class="hero-badge">
-        <b>Licensed &amp; insured</b>
-        <i>24/7</i>
-      </div>
-    </div>
-  </div>
+<header class="hero"><div class="wrap"><div class="hero-box">
+<img class="hero-bg" src="sal-roofing-potts-point-drone.jpg" alt="Drone shot of a new SAL Roofing metal roof with Velux skylights" fetchpriority="high">
+<div class="hero-shade"></div>
+<div class="hero-in"><span class="pill">Eastern Suburbs · Sutherland Shire</span>
+<h1><span class="ln"><span style="--k:0">Metal roofs built</span></span><span class="ln"><span style="--k:1">for the coast<em class="dot">.</em></span></span></h1>
+<p class="sub rv">Colorbond reroofs, leak repairs and gutters. One crew, led by owner Sam Longmuir, from first sheet to final clean-up.</p>
+<div class="hero-cta rv"><a href="#quote" class="btn btn-gold"><span class="roll"><i><b>Get a free quote</b></i></span> <span class="ar">↗</span></a><a href="#work" class="btn btn-ghost"><span class="roll"><i><b>See our work</b></i></span> <span class="ar">↗</span></a></div></div>
+<div class="hero-rev rv"><div class="stars">★★★★★</div><b>“Excellent job and great crew.”</b><small>Lewis G. · Google review</small></div>
+<div class="scrollcue">SCROLL</div>
+</div>
+<div class="stats" aria-label="Key facts">
+<div class="stat rv"><b data-count="5.0">5.0</b><span>Rated on Google</span></div>
+<div class="stat dk rv"><b><span data-count="24">24</span>/7</b><span>Storm and leak call-outs</span></div>
+<div class="stat rv"><b data-count="7">7</b><span>On the crew, no subbies</span></div>
+<div class="stat rv"><b>$<span data-count="80">80</span>–150</b><span>Per m² for a Colorbond reroof</span></div></div></div>
+<div class="ribbon" aria-hidden="true"><div class="ribbon-t"><span>Colorbond reroofs</span><span>Leak repairs</span><span>Gutters &amp; downpipes</span><span>Velux skylights</span><span>Roof inspections</span><span>24/7 storm damage</span><span>Colorbond reroofs</span><span>Leak repairs</span><span>Gutters &amp; downpipes</span><span>Velux skylights</span><span>Roof inspections</span><span>24/7 storm damage</span></div></div>
 </header>
-
-<!-- LEDGER -->
-<section class="ledger" aria-label="Key facts">
-  <div class="ledger-in wrap">
-    <div class="lcell"><span class="lnum">7</span><span class="llab">On the crew — no subbies</span></div>
-    <div class="lcell"><span class="lnum">24/7</span><span class="llab">Emergencies — Sam picks up</span></div>
-    <div class="lcell"><span class="lnum">0</span><span class="llab">Hidden costs on the invoice</span></div>
-    <div class="lcell"><span class="lnum">5.0</span><span class="llab">Rated on Google</span></div>
-  </div>
-</section>
-
-<div class="ribbon" aria-hidden="true"><div class="ribbon-t"><span>Colorbond reroofs</span><span>Leak repairs</span><span>Gutters &amp; downpipes</span><span>Velux skylights</span><span>Roof inspections</span><span>24/7 emergencies</span><span>Cronulla</span><span>Bondi</span><span>Sutherland Shire</span><span>Eastern Suburbs</span><span>Colorbond reroofs</span><span>Leak repairs</span><span>Gutters &amp; downpipes</span><span>Velux skylights</span><span>Roof inspections</span><span>24/7 emergencies</span><span>Cronulla</span><span>Bondi</span><span>Sutherland Shire</span><span>Eastern Suburbs</span></div></div>
-
-<!-- 01 · ABOUT -->
-<section class="sec">
-  <div class="wrap px">
-    <div class="badge-row rv"><span class="badge-num">01</span><span class="badge-lab">Built for Sydney homes</span></div>
-    <div class="about-grid">
-      <div class="rv">
-        <h2 class="big">Coastal roofs take a beating. <em>Ours are built for it.</em></h2>
-        <div class="collage">
-          <img class="c1" src="sal-roofing-gallery-2.jpg" alt="SAL Roofing crew fitting new guttering" loading="lazy">
-          <img class="c2" src="sal-roofing-image-break-1.jpg" alt="Aerial view of a new Colorbond roof by SAL Roofing" loading="lazy">
-          <div class="stamp"><b>5.0</b> Rated on Google</div>
-        </div>
-      </div>
-      <div class="rv">
-        <p class="lead">Sydney's a mix of renovated terraces, established homes and architect-designed builds — and every one needs a different approach once you factor in salt exposure, high winds and weather that turns on you. We've worked across the Eastern Suburbs, the Shire and down the South Coast, and we know what holds up here.</p>
-        <div class="pillars">
-          <div class="pillar">
-            <span class="pillar-k">A</span>
-            <div><h4>Fully licensed &amp; insured</h4><p>Qualified, compliant, and covered on every job.</p></div>
-          </div>
-          <div class="pillar">
-            <span class="pillar-k">B</span>
-            <div><h4>Clear, itemised quotes</h4><p>Line-by-line pricing. No surprise deposits or hidden fees.</p></div>
-          </div>
-          <div class="pillar">
-            <span class="pillar-k">C</span>
-            <div><h4>Coastal-grade materials</h4><p>Built for salt exposure and high-wind marine environments.</p></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 02 · SERVICES -->
-<section class="sec sec-dark">
-  <div class="wrap px">
-    <div class="badge-row rv"><span class="badge-num">02</span><span class="badge-lab">What we do</span></div>
-    <div class="rv" style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end">
-      <h2 class="big">Four things, <em>done properly.</em></h2>
-      <p class="lead" style="max-width:38ch">From a traced leak to a full Colorbond reroof — same crew, same standard, start to finish.</p>
-    </div>
-    <div class="svc">
-      <article class="svc-row rv">
-        <span class="svc-n">01</span>
-        <h3 class="svc-t">Repairs &amp; restorations</h3>
-        <p class="svc-d">Leaks traced and fixed at the source. Worn, tired roofs cleaned, sealed and brought back to life.</p>
-        <div class="svc-img"><img src="sal-roofing-service-repairs.jpg" alt="Roof repair work in progress" loading="lazy"></div>
-      </article>
-      <article class="svc-row rv">
-        <span class="svc-n">02</span>
-        <h3 class="svc-t">Inspections &amp; reports</h3>
-        <p class="svc-d">Detailed roof inspections with clear written reports. Know exactly what's going on before you buy, sell or commit.</p>
-        <div class="svc-img"><img src="sal-roofing-service-inspections.jpg" alt="Roof inspection being carried out" loading="lazy"></div>
-      </article>
-      <article class="svc-row rv">
-        <span class="svc-n">03</span>
-        <h3 class="svc-t">Replacements &amp; reroofing</h3>
-        <p class="svc-d">Full roof replacements and reroofs in Colorbond and metal. Old or failing roofs stripped and rebuilt to last.</p>
-        <div class="svc-img"><img src="sal-roofing-service-replacements.jpg" alt="Colorbond roof replacement" loading="lazy"></div>
-      </article>
-      <article class="svc-row rv">
-        <span class="svc-n">04</span>
-        <h3 class="svc-t">Guttering &amp; roof plumbing</h3>
-        <p class="svc-d">Gutters, downpipes, flashing and roof plumbing. Proper drainage built to handle heavy Sydney storms.</p>
-        <div class="svc-img"><img src="sal-roofing-service-guttering.jpg" alt="New guttering installation" loading="lazy"></div>
-      </article>
-    </div>
-    <div class="rv" style="margin-top:34px">
-      <a href="/services" class="btn btn-gold">
-        <span class="roll"><i><b>See all services</b><b>See all services</b></i></span>
-        <span class="circ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- PHOTO BAND -->
-<section class="pband">
-  <div class="wrap px">
-    <span class="eyebrow">Owner-operated &middot; Sydney</span>
-    <h2>One crew. <em>Start to finish.</em></h2>
-    <a href="#quote" class="btn btn-gold"><span class="roll"><i><b>Get a free quote</b><b>Get a free quote</b></i></span><span class="circ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
-  </div>
-</section>
-
-<!-- 03 · FEATURED PROJECT -->
-<section class="sec sec-cream2">
-  <div class="wrap px">
-    <div class="badge-row rv"><span class="badge-num">03</span><span class="badge-lab">Featured project</span></div>
-    <div class="feat">
-      <div class="rv">
-        <h2 class="big">Potts Point, <em>start to finish.</em></h2>
-        <p class="lead" style="margin-top:16px">A full metal roof with Velux skylights on a tight inner-city terrace. Old roof off, new sheeting, flashings and skylights in, all on a site with no room for error.</p>
-        <ul class="feat-list">
-          <li><span>Job</span>Full metal reroof</li>
-          <li><span>Extras</span>Velux skylights, new flashings</li>
-          <li><span>Where</span>Potts Point, Eastern Suburbs</li>
-        </ul>
-        <a href="https://www.instagram.com/p/DbXqf4PPqyY/" target="_blank" rel="noopener" class="btn btn-dark" style="margin-top:26px">
-          <span class="roll"><i><b>Watch the job on Instagram</b><b>Watch the job on Instagram</b></i></span>
-          <span class="circ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        </a>
-      </div>
-      <div class="feat-imgs rv">
-        <img src="sal-roofing-potts-point-drone.jpg" alt="Drone shot of the new metal roof and skylights at Potts Point" loading="lazy">
-        <img src="sal-roofing-potts-point-skylight.jpg" alt="New Velux skylight set into the metal roof at Potts Point" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 04 · CREW -->
-<section class="sec">
-  <div class="wrap px">
-    <div class="badge-row rv"><span class="badge-num">04</span><span class="badge-lab">Meet the crew</span></div>
-    <div class="rv" style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end">
-      <h2 class="big">The team behind <em>the work.</em></h2>
-      <p class="lead" style="max-width:40ch">You're not hiring a faceless outfit. You're hiring Sam and a tight crew who turn up, do it right, and stand behind every job.</p>
-    </div>
-    <div class="crew">
+<!-- SERVICES -->
+<section class="sec" id="services"><div class="wrap">
+<div class="sec-head" data-lines><span class="eyebrow">What we do</span><h2 class="big"><span class="ln"><span style="--k:0">Everything on the roof,</span></span><span class="ln"><span style="--k:1">done properly<em class="dot">.</em></span></span></h2></div>
+<div class="svc3">
+<a class="tile rv" href="/services"><span class="tag">01</span><img src="sal-roofing-image-break-1.jpg" alt="Aerial view of a new Colorbond roof" loading="lazy"><div class="tx"><h3>Reroofing</h3><p>Tile or tired iron off, Colorbond on.</p></div><span class="go">↗</span></a>
+<a class="tile rv" href="/services"><span class="tag">02</span><img src="sal-roofing-service-repairs.jpg" alt="Roof repair work in progress" loading="lazy"><div class="tx"><h3>Leak repairs</h3><p>Traced to the source, fixed for good.</p></div><span class="go">↗</span></a>
+<a class="tile rv" href="/services"><span class="tag">03</span><img src="sal-roofing-service-guttering.jpg" alt="New guttering installation" loading="lazy"><div class="tx"><h3>Gutters</h3><p>Gutters, downpipes and gutter guard.</p></div><span class="go">↗</span></a></div>
+<div class="svc4">
+<a class="tile rv" href="/services"><span class="tag">04</span><img src="sal-roofing-service-inspections.jpg" alt="Roof inspection being carried out" loading="lazy"><div class="tx"><h3>Inspections</h3><p>Written reports with photos.</p></div><span class="go">↗</span></a>
+<a class="tile rv" href="/projects"><span class="tag">05</span><img src="sal-roofing-potts-point-skylight.jpg" alt="New Velux skylight in a metal roof" loading="lazy"><div class="tx"><h3>Skylights</h3><p>Velux installs and flashings.</p></div><span class="go">↗</span></a>
+<a class="tile rv" href="/services"><span class="tag">06</span><img src="sal-roofing-service-restoration.jpg" alt="Roof restoration" loading="lazy"><div class="tx"><h3>Restorations</h3><p>Tired roofs cleaned, sealed, revived.</p></div><span class="go">↗</span></a>
+<a class="tile dark rv" href="/emergency"><span class="live">Answering now</span><h3>24/7 storm damage</h3><p>Lifted sheets, active leaks, fallen branches.</p><span class="more">Get it made safe →</span></a></div>
+</div></section>
+<!-- FEATURED -->
+<section id="work"><div class="wrap"><div class="feat rv sc">
+<div class="par" data-par="-.1"><img class="base" src="sal-roofing-potts-point-skylight.jpg" alt=""></div>
+<div class="wipe" data-wipe><div class="par" data-par="-.1" style="top:-12%;height:124%;position:absolute;left:0;right:0"><img src="sal-roofing-potts-point-skylight.jpg" alt="Velux skylights in the new Potts Point roof"></div></div>
+<div class="feat-top" data-lines><span class="eyebrow" style="color:var(--gold)">Featured project</span><h2><span class="ln"><span style="--k:0">The work speaks</span></span><span class="ln"><span style="--k:1">for itself<em class="dot">.</em></span></span></h2></div>
+<div class="feat-btm"><div><h3>Potts Point terrace</h3><p>A full metal roof with Velux skylights on a tight inner-city terrace. Old roof off, new sheeting, flashings and skylights in, on a site with no room for error.</p>
+<a href="https://www.instagram.com/p/DbXqf4PPqyY/" class="btn btn-gold" target="_blank" rel="noopener"><span class="roll"><i><b>Watch the job on Instagram</b></i></span> <span class="ar">↗</span></a></div>
+<div class="facts"><div><small>Job</small><b>Full metal reroof</b></div><div><small>Extras</small><b>Velux skylights</b></div><div><small>Where</small><b>Potts Point</b></div></div></div>
+</div></div></section>
+<!-- CREW -->
+<section class="sec crewsec" id="crew" style="margin-top:120px"><div class="wrap">
+<div class="crew-top"><div class="crew-photo rv"><div class="par" data-par="-.12"><img src="sal-roofing-team-group.jpg" alt="The SAL Roofing crew" loading="lazy"></div></div>
+<div data-lines><span class="eyebrow">Meet the crew</span><h2 class="big" style="margin-top:14px"><span class="ln"><span style="--k:0">One crew.</span></span><span class="ln"><span style="--k:1">Start to finish<em class="dot">.</em></span></span></h2>
+<p class="lead rv">You're not hiring a faceless outfit. You're hiring Sam and a tight crew who turn up, do it right, and stand behind every job.</p>
+<div class="pts"><div class="rv"><b>A</b>Fully licensed and insured</div><div class="rv"><b>B</b>Clear, itemised quotes. No hidden fees</div><div class="rv"><b>C</b>Coastal-grade materials for salt and wind</div></div></div></div>
+<div class="crew">
       <article class="mate rv"><div class="mate-img"><img src="sal-roofing-team-6.jpg" alt="Sam Longmuir, SAL Roofing" loading="lazy"></div><div class="mate-b"><div class="mate-r">Owner &amp; Operator</div><div class="mate-n">Sam Longmuir</div></div></article>
       <article class="mate rv"><div class="mate-img"><img src="sal-roofing-team-2.jpg" alt="TJ Schaeffel, SAL Roofing" loading="lazy"></div><div class="mate-b"><div class="mate-r">Tradesman</div><div class="mate-n">TJ Schaeffel</div></div></article>
       <article class="mate rv"><div class="mate-img"><img src="sal-roofing-team-7.jpg" alt="Oscar Parkinson, SAL Roofing" loading="lazy"></div><div class="mate-b"><div class="mate-r">Carpenter</div><div class="mate-n">Oscar Parkinson</div></div></article>
@@ -737,115 +310,25 @@ h2.big em{font-style:italic;font-weight:600;color:var(--gold)}
       <article class="mate rv"><div class="mate-img"><img src="sal-roofing-team-3.jpg" alt="Riley Tonkin, SAL Roofing" loading="lazy"></div><div class="mate-b"><div class="mate-r">Apprentice</div><div class="mate-n">Riley Tonkin</div></div></article>
       <article class="mate rv"><div class="mate-img"><img src="sal-roofing-team-4.jpg" alt="Ben Hilder, SAL Roofing" loading="lazy"></div><div class="mate-b"><div class="mate-r">Apprentice</div><div class="mate-n">Ben Hilder</div></div></article>
       <article class="mate rv"><div class="mate-img"><img src="sal-roofing-team-group.jpg" alt="The SAL Roofing crew" loading="lazy"></div><div class="mate-b"><div class="mate-r">The crew</div><div class="mate-n">One team, start to finish</div></div></article>
-    </div>
-  </div>
-</section>
-
-<!-- 04 · REVIEWS -->
-<section class="sec sec-cream2">
-  <div class="wrap px">
-    <div class="badge-row rv"><span class="badge-num">05</span><span class="badge-lab">Rated 5.0 on Google</span></div>
-    <div class="rv"><h2 class="big">Real results from <em>real customers.</em></h2></div>
-    <div class="rev">
-      <blockquote class="quote rv">
-        <span class="quote-mk st">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-        <p>Sam patched a leak for us on a Sunday within hours of being recommended — no fuss. Since then he's redone our guttering, added Leaf Guard, and rebuilt our rusted balcony roof in Colorbond. Full clean-up every time, no ego, job done properly.</p>
-        <cite>Andrew Jones<span>CEO, ADP Australia</span></cite>
-      </blockquote>
-      <blockquote class="quote rv">
-        <span class="quote-mk st">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-        <p class="qbig">&ldquo;Excellent job and great crew.&rdquo;</p>
-        <cite>Lewis G.<span>Google review</span></cite>
-      </blockquote>
-      <div class="quote quote-cta rv">
-        <span class="quote-mk">Had us out?</span>
-        <p>Tell other locals how we went. It takes about a minute and means a lot to a small crew.</p>
-        <a href="/review" class="btn btn-gold">
-          <span class="roll"><i><b>Leave a review</b><b>Leave a review</b></i></span>
-          <span class="circ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 05 · FAQ -->
-<section class="sec">
-  <div class="wrap px">
-    <div class="badge-row rv"><span class="badge-num">06</span><span class="badge-lab">Before you call</span></div>
-    <div class="rv"><h2 class="big">Got <em>questions?</em></h2></div>
-    <div class="faq rv">
-      <div class="fq">
-        <button class="fq-q" aria-expanded="false">What makes SAL Roofing different from other contractors?</button>
-        <div class="fq-a"><p>You're not hiring a franchised roofing empire. You're working directly with Sam — the owner and operator. Same crew, no call centre, no hidden contractors. We show up, we finish the job properly, and we stand behind the work.</p></div>
-      </div>
-      <div class="fq">
-        <button class="fq-q" aria-expanded="false">How does pricing work and what can I expect to pay?</button>
-        <div class="fq-a"><p>We provide transparent, fixed quotes with no hidden costs or upsells. Colorbond metal roofing typically runs $80–150/m² installed, depending on size, pitch, and complexity. Get a free inspection and written quote — no obligation. <a href="tel:0432910369">Call 0432 910 369</a> to book yours.</p></div>
-      </div>
-      <div class="fq">
-        <button class="fq-q" aria-expanded="false">What happens if I have a roof emergency or storm damage?</button>
-        <div class="fq-a"><p>We're available 24/7, including weekends. Call <a href="tel:0432910369">0432 910 369</a> and the same person picks up — not a call centre. We aim for same-day response on emergency calls, assess damage on-site, and handle insurance claim documentation so you don't have to.</p></div>
-      </div>
-      <div class="fq">
-        <button class="fq-q" aria-expanded="false">Do you stand behind your work?</button>
-        <div class="fq-a"><p>Absolutely. If something goes wrong because of our workmanship, we come back and put it right. Colorbond roofing itself lasts 40–70 years with proper care, and we provide full documentation on materials and any manufacturer warranties so your protection is always clear.</p></div>
-      </div>
-      <div class="fq">
-        <button class="fq-q" aria-expanded="false">Where do you service and what's your typical lead time?</button>
-        <div class="fq-a"><p>We service Sydney's Eastern Suburbs — Bondi, Coogee, Bronte, Waverley, Paddington, Woollahra and Randwick — plus Cronulla, the Sutherland Shire and down the South Coast. For non-emergency work we can usually fit you in within 1–2 weeks depending on scope. Emergency calls get same-day response.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section class="sec sec-cream2">
-  <div class="wrap px">
-    <div class="rv" style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end">
-      <h2 class="big">Your quote in <em>three steps.</em></h2>
-      <a href="#quote" class="btn btn-dark"><span class="roll"><i><b>Start my quote</b><b>Start my quote</b></i></span><span class="circ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
-    </div>
-    <div class="steps3">
-      <div class="step3 rv"><b class="n">1</b><i>Step one</i><h4>Fill in the form</h4><p>Tell us what's going on with the roof. Takes about a minute.</p></div>
-      <div class="step3 rv"><b class="n">2</b><i>Step two</i><h4>Free inspection</h4><p>Sam comes out, gets on the roof and takes photos.</p></div>
-      <div class="step3 rv"><b class="n">3</b><i>Step three</i><h4>Fixed, itemised quote</h4><p>Line-by-line pricing. No surprise extras, no pressure.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 06 · CONTACT -->
-<section class="sec sec-dark" id="quote">
-  <div class="wrap px">
-    <div class="badge-row rv"><span class="badge-num">07</span><span class="badge-lab">Get in touch</span></div>
-    <div class="rv" style="max-width:60ch">
-      <h2 class="big">That's it. <em>No sales pitch.</em></h2>
-      <p class="lead" style="margin-top:16px">Call or book a free inspection. We'll look at your roof, give you a straight answer on what needs doing and what it'll cost. Then you decide.</p>
-    </div>
-    <div class="contact-grid">
-      <div class="cinfo rv">
-        <div class="crow">
-          <div class="crow-k">Call — 24/7</div>
-          <div class="crow-v"><a href="tel:0432910369">0432 910 369</a></div>
-          <div class="crow-s">Same person picks up. Same person shows up.</div>
-        </div>
-        <div class="crow">
-          <div class="crow-k">Email</div>
-          <div class="crow-v" style="font-size:16px"><a href="mailto:Sam@salroofing.com.au">Sam@salroofing.com.au</a></div>
-        </div>
-        <div class="crow">
-          <div class="crow-k">Service area</div>
-          <div class="crow-v" style="font-size:16px">Eastern Suburbs &amp; the Shire</div>
-          <div class="crow-s">Bondi, Coogee, Bronte, Waverley, Paddington, Woollahra, Randwick, Cronulla, Sutherland Shire &amp; South Coast NSW.</div>
-        </div>
-      </div>
-
-      <div class="form-card rv">
-        <div class="form-head">
-          <h3>Book your quote</h3>
-          <p>Tell us what's happening with your roof. We'll book a time that suits and come out with a fixed, itemised quote.</p>
-        </div>
-        <form id="quoteForm" action="https://formspree.io/f/xbdvyavy" method="POST" onsubmit="handleSubmit(event)">
+</div></div></section>
+<!-- REVIEWS -->
+<section class="sec"><div class="wrap">
+<div class="sec-head" data-lines><span class="eyebrow">Rated 5.0 on Google</span><h2 class="big"><span class="ln"><span style="--k:0">Real results from</span></span><span class="ln"><span style="--k:1">real customers<em class="dot">.</em></span></span></h2></div>
+<div class="rev">
+<blockquote class="quote rv"><span class="stars">★★★★★</span><p>Sam patched a leak for us on a Sunday within hours of being recommended, no fuss. Since then he's redone our guttering, added Leaf Guard, and rebuilt our rusted balcony roof in Colorbond. Full clean-up every time.</p><cite>Andrew Jones<span>CEO, ADP Australia</span></cite></blockquote>
+<blockquote class="quote rv"><span class="stars">★★★★★</span><p class="qbig">“Excellent job and great crew.”</p><cite>Lewis G.<span>Google review</span></cite></blockquote>
+<div class="quote quote-cta rv"><span class="eyebrow">Had us out?</span><p>Tell other locals how we went. It takes about a minute and means a lot to a small crew.</p><a href="/review" class="btn btn-gold"><span class="roll"><i><b>Leave a review</b></i></span> <span class="ar">↗</span></a></div>
+</div></div></section>
+<!-- QUOTE -->
+<section class="sec qsec" id="quote" style="padding-top:0"><div class="wrap"><div class="qgrid">
+<div class="qleft rv" data-lines><span class="eyebrow">Free quote</span><h2 class="big"><span class="ln"><span style="--k:0">Your free quote</span></span><span class="ln"><span style="--k:1">in three steps<em class="dot">.</em></span></span></h2>
+<div class="steps"><div class="step"><b>01</b><div><h4>Fill in the form</h4><p>Tell us what's going on. It takes about a minute.</p></div></div>
+<div class="step"><b>02</b><div><h4>Free inspection</h4><p>Sam comes out, gets on the roof and takes photos.</p></div></div>
+<div class="step"><b>03</b><div><h4>Fixed, itemised quote</h4><p>Line-by-line pricing. No surprise extras, no pressure.</p></div></div></div>
+<div class="cinfo"><div><small>Call, 24/7</small><a href="tel:0432910369">0432 910 369</a></div><div><small>Email</small><a href="mailto:Sam@salroofing.com.au">Sam@salroofing.com.au</a></div>
+<div style="grid-column:1/-1"><small>Service area</small>Bondi, Coogee, Bronte, Waverley, Paddington, Woollahra, Randwick, Cronulla, the Sutherland Shire and South Coast NSW.</div></div></div>
+<div class="form-card rv"><h3>Book your free quote<span class="dot">.</span></h3><p class="fs">Tell us what's happening with your roof. We'll book a time that suits and come out with a fixed, itemised quote.</p>
+<form id="quoteForm" action="https://formspree.io/f/xbdvyavy" method="POST" onsubmit="handleSubmit(event)">
           <input type="hidden" name="_subject" value="New Quote Request — SAL Roofing Website">
           <div class="fgrid two">
             <div class="field"><label for="f-name">Your name *</label><input id="f-name" type="text" name="name" required></div>
@@ -870,35 +353,38 @@ h2.big em{font-style:italic;font-weight:600;color:var(--gold)}
             <div class="field"><label for="f-msg">What's going on with the roof?</label><textarea id="f-msg" name="message" placeholder="Leak, storm damage, age, planning a reroof…"></textarea></div>
           </div>
           <div class="form-actions">
-            <button type="submit" class="btn btn-gold">
-              <span class="roll"><i><b>Send enquiry</b><b>Send enquiry</b></i></span>
-              <span class="circ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-            </button>
+            <button type="submit" class="btn btn-gold"><span class="roll"><i><b>Send my quote request</b></i></span> <span class="ar">↗</span></button>
             <span class="form-note">Free · No obligation · Licensed &amp; insured</span>
           </div>
           <div id="formStatus" role="status"></div>
-        </form>
+        </form></div></div></div></section>
+<!-- FAQ -->
+<section class="sec" style="padding-top:0"><div class="wrap">
+<div class="sec-head" data-lines><span class="eyebrow">Before you call</span><h2 class="big"><span class="ln"><span style="--k:0">Got questions<em class="dot">?</em></span></span></h2></div>
+<div class="faq rv">
+      <div class="fq">
+        <button class="fq-q" aria-expanded="false">What makes SAL Roofing different from other contractors?</button>
+        <div class="fq-a"><p>You're not hiring a franchised roofing empire. You're working directly with Sam — the owner and operator. Same crew, no call centre, no hidden contractors. We show up, we finish the job properly, and we stand behind the work.</p></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA BAND -->
-<section class="band">
-  <div class="wrap px band-in">
-    <div class="rv">
-      <h2>Roof gone mid-storm? <em>Get it sorted.</em></h2>
-      <p>24/7, weekends included. Same-day response on emergencies across the Eastern Suburbs and the Shire.</p>
-    </div>
-    <div class="rv">
-      <a href="#quote" class="btn btn-dark">
-        <span class="roll"><i><b>Get a free quote</b><b>Get a free quote</b></i></span>
-        <span class="circ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-      </a>
-    </div>
-  </div>
-</section>
-
+      <div class="fq">
+        <button class="fq-q" aria-expanded="false">How does pricing work and what can I expect to pay?</button>
+        <div class="fq-a"><p>We provide transparent, fixed quotes with no hidden costs or upsells. Colorbond metal roofing typically runs $80–150/m² installed, depending on size, pitch, and complexity. Get a free inspection and written quote — no obligation. <a href="tel:0432910369">Call 0432 910 369</a> to book yours.</p></div>
+      </div>
+      <div class="fq">
+        <button class="fq-q" aria-expanded="false">What happens if I have a roof emergency or storm damage?</button>
+        <div class="fq-a"><p>We're available 24/7, including weekends. Call <a href="tel:0432910369">0432 910 369</a> and the same person picks up — not a call centre. We aim for same-day response on emergency calls, assess damage on-site, and handle insurance claim documentation so you don't have to.</p></div>
+      </div>
+      <div class="fq">
+        <button class="fq-q" aria-expanded="false">Do you stand behind your work?</button>
+        <div class="fq-a"><p>Absolutely. If something goes wrong because of our workmanship, we come back and put it right. Colorbond roofing itself lasts 40–70 years with proper care, and we provide full documentation on materials and any manufacturer warranties so your protection is always clear.</p></div>
+      </div>
+      <div class="fq">
+        <button class="fq-q" aria-expanded="false">Where do you service and what's your typical lead time?</button>
+        <div class="fq-a"><p>We service Sydney's Eastern Suburbs — Bondi, Coogee, Bronte, Waverley, Paddington, Woollahra and Randwick — plus Cronulla, the Sutherland Shire and down the South Coast. For non-emergency work we can usually fit you in within 1–2 weeks depending on scope. Emergency calls get same-day response.</p></div>
+      </div>
+</div></div></section>
+<!-- BAND -->
+<section class="band"><div class="wrap"><div class="band-in rv"><div><h2>Roof gone mid-storm<span class="dot">?</span> Get it sorted.</h2><p>24/7, weekends included. Same-day response on emergencies across the Eastern Suburbs and the Shire.</p></div><a href="#quote" class="btn btn-gold"><span class="roll"><i><b>Get a free quote</b></i></span> <span class="ar">↗</span></a></div></div></section>
 <!-- FOOTER -->
 <footer class="foot">
   <div class="wrap px">
@@ -939,11 +425,7 @@ h2.big em{font-style:italic;font-weight:600;color:var(--gold)}
   </div>
 </footer>
 
-<!-- MOBILE CALL BAR -->
-<div class="callbar" id="callbar">
-  <a href="#quote" class="cb-call">Get a free quote &rarr;</a>
-</div>
-
+<div class="callbar" id="callbar"><a href="#quote">Get a free quote &rarr;</a></div>
 <script>
 /* SAL Roofing — site behaviour (shared across all pages) */
 
@@ -1091,5 +573,24 @@ async function handleSubmit(event) {
 })();
 </script>
 <script defer src="/lead-track.js"></script>
+<script>
+/* D4 scroll motion */
+(function(){var rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+var bar=document.querySelector('.progress'),hb=document.querySelector('.hero-bg'),par=document.querySelectorAll('[data-par]'),wp=document.querySelectorAll('[data-wipe]'),rib=document.querySelector('.ribbon-t');
+document.querySelectorAll('.hero .ln').forEach(function(l){setTimeout(function(){l.classList.add('in')},document.getElementById('hold')?1500:150)});
+function count(el){if(el._d)return;el._d=1;var to=parseFloat(el.dataset.count),dec=(el.dataset.count.split('.')[1]||'').length;if(rm){el.textContent=to.toFixed(dec);return}var t0=null;
+ function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-p,3);el.textContent=(to*e).toFixed(dec);if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.querySelectorAll('[data-count]').forEach(count);x.target.querySelectorAll('.ln').forEach(function(l){l.classList.add('in')});io.unobserve(x.target)}})},{threshold:.25});
+ document.querySelectorAll('.stats,[data-lines]').forEach(function(e){io.observe(e)})}else{document.querySelectorAll('[data-count]').forEach(count);document.querySelectorAll('.ln').forEach(function(l){l.classList.add('in')})}
+var last=-1,mx=0,py=0;
+function tick(){var y=window.pageYOffset,h=innerHeight;
+ if(bar){var d=document.documentElement.scrollHeight-h;bar.style.transform='scaleX('+(d>0?y/d:0)+')'}
+ if(rm)return;
+ if(hb&&y<h*1.2){var p=Math.min(1,y/h);hb.style.transform='scale('+(1+p*.16)+') translateY('+(p*40)+'px)'}
+ par.forEach(function(e){var r=e.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>h)return;var c=(r.top+r.height/2-h/2);e.style.transform='translate3d(0,'+(c*parseFloat(e.dataset.par)).toFixed(1)+'px,0)'});
+ wp.forEach(function(e){var r=e.parentNode.getBoundingClientRect(),v=(h-r.top)/(h+r.height),q=Math.min(1,Math.max(0,(v-.15)/.45));e.style.clipPath='inset(0 '+((1-q)*100).toFixed(1)+'% 0 0)'});}
+function loop(){var y=window.pageYOffset;if(rib&&!rm){mx+=.5+Math.min(7,Math.abs(y-py)*.3);var w=rib.scrollWidth/2;rib.style.transform='translate3d('+(-(mx%w))+'px,0,0)'}py=y;if(y!==last){last=y;tick()}requestAnimationFrame(loop)}
+if(rm)wp.forEach(function(e){e.style.clipPath='none'});addEventListener('resize',function(){last=-1});tick();requestAnimationFrame(loop)})();
+</script>
 </body>
 </html>

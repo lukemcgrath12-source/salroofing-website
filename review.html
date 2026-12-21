@@ -20,9 +20,12 @@
 body{font:400 16px/1.6 'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--dark);min-height:100svh}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:480px;margin:0 auto;padding:20px 16px 40px}
-.top{background:var(--dark);color:#fff;border-radius:24px;padding:26px 22px 52px;position:relative;overflow:hidden;animation:rise .9s var(--ease) both}
-.top:before{content:'';position:absolute;right:-30%;top:-40%;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(200,168,107,.35),transparent 65%);pointer-events:none}
-.top>*{position:relative}
+.top{background:var(--dark);color:#fff;border-radius:24px;padding:0 0 52px;position:relative;overflow:hidden;animation:rise .9s var(--ease) both}
+.ph{position:relative;height:190px;margin-bottom:4px}.ph .bg{width:100%;height:100%;object-fit:cover;object-position:center 58%;display:block}
+.ph:after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(20,20,20,.6) 0%,rgba(20,20,20,.05) 38%,rgba(20,20,20,.1) 55%,#141414 100%)}
+.ph .logo{position:absolute;left:20px;top:16px;z-index:2;margin:0;width:110px;height:auto}
+.in{padding:0 22px}
+
 .logo{width:150px;height:auto;display:block;margin-bottom:22px}
 .stars{color:var(--accent2);font-size:22px;letter-spacing:5px;margin-bottom:8px}
 h1{font:800 31px/1.08 'Poppins',sans-serif;letter-spacing:-.01em;margin-bottom:10px}
@@ -41,6 +44,8 @@ h1 i{color:var(--accent2);font-style:italic}
 .tips li{display:flex;gap:12px;align-items:center;font-size:15px}
 .tips b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--bg);font-size:13px;display:grid;place-items:center}
 .how{font-size:13.5px;color:var(--mut);margin-top:12px}
+.rv{background:#fff;border-radius:20px;padding:18px 20px;margin-top:14px;animation:up .7s .5s var(--ease) both}.rv .s{color:var(--accent2);letter-spacing:3px;font-size:14px}.rv q{display:block;font:600 16px/1.45 'Poppins';margin:6px 0 4px}.rv small{color:var(--mut);font-size:13px}
+.thanks{display:none;text-align:center;font-weight:600;color:var(--accent);margin-top:10px}.done .thanks{display:block}.done .time{display:none}
 .alt{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--dark);color:#fff;border-radius:20px;padding:18px 20px;margin-top:14px;animation:up .7s .55s var(--ease) both}
 .alt small{display:block;color:rgba(255,255,255,.7);font-size:13px}
 .alt b{font-weight:700}
@@ -55,10 +60,12 @@ h1 i{color:var(--accent2);font-style:italic}
 <body>
 <main class="wrap">
 <header class="top">
-<img class="logo" src="sal-roofing-logo.png" alt="SAL Roofing" />
+<div class="ph"><img class="bg" src="sal-roofing-team-group.jpg" alt="The SAL Roofing crew" /><img class="logo" src="sal-roofing-logo.png" alt="SAL Roofing" /></div>
+<div class="in">
 <div class="stars" aria-hidden="true">★★★★★</div>
 <h1>Happy with your <i>new roof?</i></h1>
-<p>A quick Google review helps other locals find a roofer they can trust. Thanks from Sam and the crew.</p>
+<p>We're a small local crew, and every review helps other locals find a roofer they can trust. Thanks from Sam and the boys.</p>
+</div>
 </header>
 
 <section class="cta">
@@ -67,6 +74,7 @@ h1 i{color:var(--accent2);font-style:italic}
 Leave a Google review
 </a>
 <p class="time">Takes about 30 seconds</p>
+<p class="thanks">Thanks, legend. It means a lot to the crew.</p>
 </section>
 
 <section class="sec">
@@ -79,15 +87,21 @@ Leave a Google review
 <p class="how">Tap the button, pick your stars, add a line or two and post. If Google asks, sign in with your Google account first.</p>
 </section>
 
+<section class="rv" aria-label="A recent review">
+<div class="s" aria-hidden="true">★★★★★</div>
+<q>Excellent job and great crew.</q>
+<small>Lewis G., Google review</small>
+</section>
+
 <a class="alt" href="tel:0432910369">
 <div><small>Something not right?</small><b>Call Sam directly</b></div>
 <span>0432 910 369</span>
 </a>
 
-<p class="foot"><a href="/">sal-roofing.com.au</a></p>
+<p class="foot"><a href="/">sal-roofing.com.au</a> · <a href="https://www.instagram.com/salroofing_/" target="_blank" rel="noopener">@salroofing_</a></p>
 </main>
 <script>
-document.getElementById('reviewBtn').addEventListener('click',function(){if(typeof gtag==='function')gtag('event','gbp_click',{action:'write_review',link_location:'review_page'});});
+document.getElementById('reviewBtn').addEventListener('click',function(){if(typeof gtag==='function')gtag('event','gbp_click',{action:'write_review',link_location:'review_page'});document.querySelector('.cta').classList.add('done');});
 </script>
 </body>
 </html>

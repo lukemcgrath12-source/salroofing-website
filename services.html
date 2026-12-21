@@ -497,6 +497,20 @@ h1 em,.big em,h2 em{font-style:normal!important;font-weight:700!important}
 .band-in{max-width:1296px!important;width:calc(100% - 64px)!important;margin-left:auto!important;margin-right:auto!important}
 .sec-dark>.wrap{margin-left:auto!important;margin-right:auto!important}
 @media(max-width:860px){.band-in{width:calc(100% - 28px)!important}.sec-dark>.wrap{width:calc(100% - 28px)!important}}
+
+/* desktop fit */
+@media(min-width:861px){
+.phead-box{min-height:min(500px,calc(100vh - 140px))!important}
+.phead h1{font-size:clamp(44px,5.2vw,80px)!important}
+h2.big{font-size:clamp(36px,3.8vw,54px)!important}
+.sec{padding:96px 0}
+.sblock{grid-template-columns:1fr 1fr!important;gap:48px!important;padding:44px!important}
+.sblock .sb-n{display:none!important}
+.sblock .sb-body{grid-column:1!important;grid-row:1}.sblock .sb-media{grid-column:2!important;grid-row:1}
+.sblock.flip .sb-body{grid-column:2!important}.sblock.flip .sb-media{grid-column:1!important}
+.sblock.noimg .sb-body{grid-column:1/-1!important}
+.sb-media{max-height:360px}.sb-media img{height:100%;max-height:360px;object-fit:cover;width:100%}
+}
 </style>
 
 <!-- Google Analytics 4 -->

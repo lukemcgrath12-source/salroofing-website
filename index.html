@@ -261,6 +261,15 @@ h2.big{font-size:clamp(36px,3.8vw,54px)}
 .band{padding-bottom:96px}
 #crew{margin-top:96px!important}
 }
+
+/* crew grid + contained ribbon */
+.crew{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;overflow:visible!important;scroll-snap-type:none!important;padding-bottom:0!important}
+.mate{flex:none!important;width:auto!important}
+.mate-img{height:auto!important;aspect-ratio:4/5}
+.mate-b{padding:12px 14px 16px}.mate-n{font-size:15px}.mate-r{font-size:10px}
+.ribbon{max-width:1296px;width:calc(100% - 64px);margin:16px auto 0!important;--c:24px;clip-path:var(--cut)}
+@media(max-width:1100px){.crew{grid-template-columns:repeat(4,minmax(0,1fr))}.crew .mate:first-child{grid-column:span 2}.crew .mate:first-child .mate-img{aspect-ratio:auto;height:calc(100% - 64px)!important}.crew .mate:first-child .mate-img img{object-position:center 25%}}
+@media(max-width:860px){.crew{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ribbon{width:calc(100% - 28px)}.ribbon-t span{font-size:18px}}
 </style>
 </head>
 <body>
@@ -341,7 +350,6 @@ h2.big{font-size:clamp(36px,3.8vw,54px)}
       <article class="mate rv"><div class="mate-img"><img src="sal-roofing-team-1.jpg" alt="Keppy Kakahi, SAL Roofing" loading="lazy"></div><div class="mate-b"><div class="mate-r">Apprentice</div><div class="mate-n">Keppy Kakahi</div></div></article>
       <article class="mate rv"><div class="mate-img"><img src="sal-roofing-team-3.jpg" alt="Riley Tonkin, SAL Roofing" loading="lazy"></div><div class="mate-b"><div class="mate-r">Apprentice</div><div class="mate-n">Riley Tonkin</div></div></article>
       <article class="mate rv"><div class="mate-img"><img src="sal-roofing-team-4.jpg" alt="Ben Hilder, SAL Roofing" loading="lazy"></div><div class="mate-b"><div class="mate-r">Apprentice</div><div class="mate-n">Ben Hilder</div></div></article>
-      <article class="mate rv"><div class="mate-img"><img src="sal-roofing-team-group.jpg" alt="The SAL Roofing crew" loading="lazy"></div><div class="mate-b"><div class="mate-r">The crew</div><div class="mate-n">One team, start to finish</div></div></article>
 </div></div></section>
 <!-- REVIEWS -->
 <section class="sec"><div class="wrap">

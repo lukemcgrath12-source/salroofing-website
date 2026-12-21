@@ -24,7 +24,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,600;1,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -505,6 +505,59 @@ h2.big{font-size:clamp(36px,3.8vw,54px)!important}
 .sblock.noimg .sb-body{grid-column:1/-1!important}
 .sb-media{max-height:360px}.sb-media img{height:100%;max-height:360px;object-fit:cover;width:100%}
 }
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(20,26,23,.06);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:500;color:var(--ink)}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--gold)}.pill-d{background:rgba(255,255,255,.12);color:#fff}
+.zbtn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:8px;font:500 15px var(--f);border:0;cursor:pointer;transition:transform .3s var(--e),background .3s,color .3s}
+.zbtn:hover{transform:translateY(-2px)}.zbtn svg{transition:transform .3s var(--e)}.zbtn:hover svg{transform:translateX(3px)}
+.zbtn-light{background:#fff;color:var(--ink)}.zbtn-dark{background:var(--ink);color:#fff}.zbtn-gold{background:var(--gold);color:var(--ink)}.zbtn-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.zbtn.full{width:100%;justify-content:center;border-radius:99px;padding:17px}
+.btn .roll,.btn .roll i,.btn .roll b{display:inline;font-style:normal;font-weight:500}
+/* nav */
+.navwrap{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .4s,color .4s,transform .45s var(--e),box-shadow .4s;color:#fff}
+.navwrap.hide{transform:translateY(-110%)}
+.navwrap.light{background:rgba(243,244,240,.92);backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+.brand img{height:32px;width:auto;transition:filter .4s}.navwrap.light .brand img{filter:invert(1)}
+.nav-mid{font-size:14px;opacity:.75}
+.nav-links{display:flex;gap:30px;font-size:15px;font-weight:500;align-items:center}.nav-links a{opacity:.85}.nav-links a:hover{opacity:1}
+.nav-links .zbtn{padding:10px 16px;opacity:1}.navwrap:not(.light) .nav-links .zbtn{background:#fff;color:var(--ink)}
+.menu-btn{display:none;background:none;border:0;color:inherit;font:500 15px var(--f);cursor:pointer;padding:10px 0}
+.sheet-layer{position:fixed;inset:0;z-index:200;pointer-events:none}.sheet-bd{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .35s}
+.sheet{position:absolute;right:0;top:0;bottom:0;width:min(420px,88vw);background:var(--ink);color:#fff;padding:24px;transform:translateX(100%);transition:transform .45s var(--e);display:flex;flex-direction:column}
+.sheet-layer.open{pointer-events:auto}.sheet-layer.open .sheet-bd{opacity:1}.sheet-layer.open .sheet{transform:none}
+.sheet-top{display:flex;justify-content:space-between;align-items:center}.sheet-top img{height:28px}.sheet-close{background:none;border:0;color:#fff;font-size:34px;cursor:pointer}
+.sheet-nav{margin-top:36px;display:flex;flex-direction:column}.sheet-nav a{font-size:30px;letter-spacing:-.03em;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.sheet-foot{margin-top:auto}
+/* footer */
+.foot{background:var(--ink);color:#cfd5d0;padding:90px 0 30px;overflow:hidden}
+.ft{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;padding-bottom:60px}
+.ft h5{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#7f8883;margin-bottom:16px}.ft ul{list-style:none}.ft li{padding:5px 0}.ft li a:hover{color:#fff}
+.ft .ph{font-size:clamp(28px,2.6vw,40px);color:#fff;letter-spacing:-.03em}
+.wm{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;border-top:1px solid rgba(255,255,255,.12);padding-top:30px}
+.wm .word{flex:1;white-space:nowrap;font-size:clamp(56px,11.5vw,200px);font-weight:500;letter-spacing:-.06em;line-height:.85;color:#E9ECE8}
+.wm .legal{text-align:right;font-size:13px;color:#8b948f}.wm .legal a{color:var(--gold)}
+@media(max-width:960px){.nav-links,.nav-mid{display:none!important}.menu-btn{display:block!important}.ft{grid-template-columns:1fr 1fr}.wm{flex-direction:column;align-items:flex-start}.wm .legal{text-align:left}.ft .ph{font-size:26px;white-space:nowrap}.wm .word{font-size:17vw}}
+.w{max-width:1320px;margin:0 auto;padding:0 40px}@media(max-width:960px){.w{padding:0 20px}.navwrap .navin{padding:0 20px!important}}
+/* ===== Ziro layer ===== */
+:root{--cut:inset(0 round 18px)!important;--corr:#141A17!important;--cream:#E6EAE4!important;--char:#141A17!important;--char-2:#1C2420!important;--line:#D3D9D2!important;--text:#141A17!important;--text-mid:#4a524e!important;--sans:'Inter Tight',-apple-system,Helvetica,Arial,sans-serif!important;--f:'Inter Tight',-apple-system,Helvetica,Arial,sans-serif;--ink:#141A17;--sage:#E6EAE4;--bg:#F3F4F0;--mut:#69716C;--e:cubic-bezier(.22,1,.36,1)}
+body{background:#F3F4F0!important;font-family:var(--f)!important;color:#141A17}
+h1,h2,h3,h4,.big,.phead h1{font-family:var(--f)!important;font-weight:400!important;letter-spacing:-.035em!important}
+h1 em,.big em,h2 em{font-weight:400!important}
+.navwrap{top:0!important}.navwrap .navin{clip-path:none!important;background:none!important;box-shadow:none!important;padding:0 40px!important;max-width:1320px}
+.phead{padding:88px 0 0!important}
+.phead-box{border-radius:22px;clip-path:none!important}
+.phead h1{font-size:clamp(44px,5.6vw,84px)!important}
+.btn{border-radius:8px!important;clip-path:none!important;font-family:var(--f)!important;font-weight:500!important}
+.btn-gold{background:#fff!important;color:#141A17!important}.sec .btn-gold,.sblock .btn-gold{background:#141A17!important;color:#fff!important}
+.sec-dark .btn-gold,.band .btn-gold{background:#fff!important;color:#141A17!important}
+.badge-num{clip-path:none!important;border-radius:50%!important;background:var(--gold)!important}
+.badge-lab,.eyebrow,.crumb{font-family:var(--f)!important;letter-spacing:.02em!important;text-transform:none!important;font-size:14px!important;font-weight:500}
+.sblock{background:#E6EAE4!important}.sb-media{border-radius:14px;overflow:hidden;clip-path:none!important}
+.lcell{border-top:0!important}.lcell .lnum{font-weight:400!important;letter-spacing:-.04em}
+.ucard,.cred,.tstep,.pcard{border-top:0!important}
+.sec-dark>.wrap{background:#141A17!important}
+.band-in{background:#141A17!important}
+.foot-top,.foot-btm{display:none}
 </style>
 
 <!-- Google Analytics 4 -->
@@ -530,16 +583,16 @@ h2.big{font-size:clamp(36px,3.8vw,54px)!important}
 
 <div class="progress" aria-hidden="true"></div>
 <!-- NAV -->
-<div class="navwrap" id="navwrap"><div class="navbar"><nav class="navin">
-<div class="nav-left"><a href="/" class="nav-chip"><span class="nav-word">SAL<em>.</em>ROOFING</span></a>
-<div class="nav-links"><a href="/services">Services</a><a href="/emergency">Emergency</a><a href="/projects">Projects</a><a href="/about">About</a></div></div>
-<div class="nav-right"><span class="nav-note">24/7 emergencies</span><a href="/#quote" class="btn btn-dark"><span class="roll"><i><b>Get a free quote</b></i></span> <span class="ar">↗</span></a></div>
-<button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button></nav></div></div>
-<!-- SHEET -->
+<div class="navwrap light" id="navwrap"><div class="w navin">
+<a href="/" class="brand"><img src="/sal-roofing-logo.png" alt="SAL Roofing" width="600" height="241"></a>
+<span class="nav-mid">Eastern Suburbs · Sutherland Shire</span>
+<nav class="nav-links"><a href="/services">Services</a><a href="/emergency">Emergency</a><a href="/projects">Projects</a><a href="/about">About</a><a href="/#quote" class="zbtn zbtn-dark">Get a quote <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></nav>
+<button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button></div></div>
 <div class="sheet-layer" id="sheetLayer"><div class="sheet-bd" id="sheetBd"></div><aside class="sheet" role="dialog" aria-label="Menu">
-<div class="sheet-top"><span class="nav-word">SAL<em>.</em>ROOFING</span><button class="sheet-close" id="sheetClose" aria-label="Close menu">&times;</button></div>
-<nav class="sheet-nav"><a href="/services">Services <i>01</i></a><a href="/emergency">Emergency <i>02</i></a><a href="/projects">Projects <i>03</i></a><a href="/about">About <i>04</i></a><a href="/#quote">Get a quote <i>05</i></a></nav>
-<div class="sheet-foot"><a href="/#quote" class="btn btn-gold"><span class="roll"><i><b>Get a free quote</b></i></span> <span class="ar">↗</span></a></div></aside></div>
+<div class="sheet-top"><img src="/sal-roofing-logo.png" alt="SAL Roofing"><button class="sheet-close" id="sheetClose" aria-label="Close menu">&times;</button></div>
+<nav class="sheet-nav"><a href="/services">Services</a><a href="/emergency">Emergency</a><a href="/projects">Projects</a><a href="/about">About</a><a href="/#quote">Get a quote</a></nav>
+<div class="sheet-foot"><a href="/#quote" class="zbtn zbtn-gold">Get a free quote <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div></aside></div>
+
 <header class="phead">
   
   <div class="wrap"><div class="phead-box"><img class="phead-bg" src="sal-roofing-gallery-1.jpg" alt="" fetchpriority="high"><div class="phead-shade"></div><div class="phead-in">
@@ -596,44 +649,13 @@ h2.big{font-size:clamp(36px,3.8vw,54px)!important}
   </div>
 </section>
 
-<footer class="foot">
-  <div class="wrap px">
-    <div class="foot-top">
-      <div>
-        <div class="foot-word">SAL<em>.</em>ROOFING</div>
-        <p>Metal roofing, Colorbond, repairs, guttering and 24/7 emergency work across Sydney's Eastern Suburbs, the Sutherland Shire and South Coast NSW.</p>
-      </div>
-      <div>
-        <h5>Pages</h5>
-        <ul>
-          <li><a href="/services">Services</a></li>
-          <li><a href="/emergency">Emergency</a></li>
-          <li><a href="/projects">Projects</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/cronulla">Cronulla</a></li>
-          <li><a href="/sutherland-shire">Sutherland Shire</a></li>
-          <li><a href="/eastern-suburbs">Eastern Suburbs</a></li>
-          <li><a href="/privacy">Privacy</a></li>
-          <li><a href="/terms">Terms</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5>Contact</h5>
-        <ul>
-          <li><a href="tel:0432910369">0432 910 369</a></li>
-          <li><a href="mailto:Sam@salroofing.com.au">Sam@salroofing.com.au</a></li>
-          <li><a href="https://www.instagram.com/salroofing_/" target="_blank" rel="noopener">@salroofing_</a></li>
-          <li><a href="https://www.google.com/search?q=SAL+Roofing#lrd=0x2d15b902039d2df7:0xfc9009aa6b2f3c5c,1" target="_blank" rel="noopener">Google reviews</a></li>
-          <li><a href="/review">Leave a review</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-btm">
-      <span>&copy; <span id="yr">2026</span> SAL Roofing &middot; Licensed &amp; insured</span>
-      <span>Site by <a href="https://www.latitudemarketing.au/?utm_source=sal-roofing&utm_medium=referral&utm_campaign=client_credit" target="_blank" rel="noopener">Latitude Marketing</a></span>
-    </div>
-  </div>
-</footer>
+<footer class="foot"><div class="w">
+<div class="ft"><div><h5>Call us</h5><a class="ph" href="tel:0432910369">0432 910 369</a><p style="margin-top:18px;max-width:320px">Metal roofing, Colorbond, repairs, guttering and 24/7 emergency work across Sydney's Eastern Suburbs, the Sutherland Shire and South Coast NSW.</p></div>
+<div><h5>Services</h5><ul><li><a href="/services">Colorbond reroofs</a></li><li><a href="/services">Leak repairs</a></li><li><a href="/services">Gutters &amp; downpipes</a></li><li><a href="/services">Inspections</a></li><li><a href="/emergency">24/7 emergency</a></li></ul></div>
+<div><h5>Company</h5><ul><li><a href="/about">About SAL</a></li><li><a href="/projects">Our work</a></li><li><a href="/review">Leave a review</a></li><li><a href="https://www.google.com/search?q=SAL+Roofing#lrd=0x2d15b902039d2df7:0xfc9009aa6b2f3c5c,1" target="_blank" rel="noopener">Google reviews</a></li><li><a href="https://www.instagram.com/salroofing_/" target="_blank" rel="noopener">@salroofing_</a></li></ul></div>
+<div><h5>Areas</h5><ul><li><a href="/cronulla">Cronulla</a></li><li><a href="/sutherland-shire">Sutherland Shire</a></li><li><a href="/eastern-suburbs">Eastern Suburbs</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div></div>
+<div class="wm"><div class="word">SAL Roofing</div><div class="legal">© <span id="yr">2026</span> SAL Roofing · Licensed and insured<br>Site by <a href="https://www.latitudemarketing.au/?utm_source=sal-roofing&utm_medium=referral&utm_campaign=client_credit" target="_blank" rel="noopener">Latitude Marketing</a></div></div>
+</div></footer>
 
 <div class="callbar" id="callbar"><a href="/#quote">Get a free quote &rarr;</a></div>
 

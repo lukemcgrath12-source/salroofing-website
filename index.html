@@ -440,6 +440,30 @@ h2.big em{font-style:italic;font-weight:600;color:var(--gold)}
 .prose a{color:var(--gold);font-weight:500}
 .prose-meta{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-faint);padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:30px}
 
+
+/* featured project */
+.feat{display:grid;gap:34px;margin-top:34px}
+@media(min-width:960px){.feat{grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}}
+.feat-list{list-style:none;margin-top:26px;border-top:1px solid var(--line)}
+.feat-list li{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.feat-list span{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--text-faint);padding-top:4px}
+.feat-imgs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.feat-imgs img{width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:8px;display:block}
+.feat-imgs img:last-child{margin-top:40px}
+.quote-mk.st{font-family:var(--sans);font-size:17px;letter-spacing:4px;color:var(--gold)}
+.qbig{font-size:22px!important;font-weight:600;line-height:1.3!important;color:var(--text)!important;letter-spacing:-.01em}
+.quote-cta{background:var(--char);border-color:var(--char);color:var(--cream)}
+.quote-cta .quote-mk{color:var(--gold)}
+.quote-cta p{color:rgba(242,242,240,.75)}
+.quote-cta .btn{align-self:flex-start;margin-top:auto}
+/* mobile: swipe rows instead of long stacks */
+@media(max-width:699px){
+  .crew,.rev{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:-20px;margin-right:-20px;padding:0 20px 6px;scrollbar-width:none}
+  .crew::-webkit-scrollbar,.rev::-webkit-scrollbar{display:none}
+  .crew>.mate{flex:0 0 58%;scroll-snap-align:start}
+  .rev>.quote{flex:0 0 84%;scroll-snap-align:start}
+  .feat-imgs img:last-child{margin-top:24px}
+}
 </style>
 </head>
 <body>
@@ -613,10 +637,36 @@ h2.big em{font-style:italic;font-weight:600;color:var(--gold)}
   </div>
 </section>
 
-<!-- 03 · CREW -->
+<!-- 03 · FEATURED PROJECT -->
+<section class="sec sec-cream2">
+  <div class="wrap px">
+    <div class="badge-row rv"><span class="badge-num">03</span><span class="badge-lab">Featured project</span></div>
+    <div class="feat">
+      <div class="rv">
+        <h2 class="big">Potts Point, <em>start to finish.</em></h2>
+        <p class="lead" style="margin-top:16px">A full metal roof with Velux skylights on a tight inner-city terrace. Old roof off, new sheeting, flashings and skylights in, all on a site with no room for error.</p>
+        <ul class="feat-list">
+          <li><span>Job</span>Full metal reroof</li>
+          <li><span>Extras</span>Velux skylights, new flashings</li>
+          <li><span>Where</span>Potts Point, Eastern Suburbs</li>
+        </ul>
+        <a href="https://www.instagram.com/p/DbXqf4PPqyY/" target="_blank" rel="noopener" class="btn btn-dark" style="margin-top:26px">
+          <span class="roll"><i><b>Watch the job on Instagram</b><b>Watch the job on Instagram</b></i></span>
+          <span class="circ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </a>
+      </div>
+      <div class="feat-imgs rv">
+        <img src="sal-roofing-potts-point-drone.jpg" alt="Drone shot of the new metal roof and skylights at Potts Point" loading="lazy">
+        <img src="sal-roofing-potts-point-skylight.jpg" alt="New Velux skylight set into the metal roof at Potts Point" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · CREW -->
 <section class="sec">
   <div class="wrap px">
-    <div class="badge-row rv"><span class="badge-num">03</span><span class="badge-lab">Meet the crew</span></div>
+    <div class="badge-row rv"><span class="badge-num">04</span><span class="badge-lab">Meet the crew</span></div>
     <div class="rv" style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end">
       <h2 class="big">The team behind <em>the work.</em></h2>
       <p class="lead" style="max-width:40ch">You're not hiring a faceless outfit. You're hiring Sam and a tight crew who turn up, do it right, and stand behind every job.</p>
@@ -637,45 +687,27 @@ h2.big em{font-style:italic;font-weight:600;color:var(--gold)}
 <!-- 04 · REVIEWS -->
 <section class="sec sec-cream2">
   <div class="wrap px">
-    <div class="badge-row rv"><span class="badge-num">04</span><span class="badge-lab">Rated 5.0 on Google</span></div>
+    <div class="badge-row rv"><span class="badge-num">05</span><span class="badge-lab">Rated 5.0 on Google</span></div>
     <div class="rv"><h2 class="big">Real results from <em>real customers.</em></h2></div>
     <div class="rev">
       <blockquote class="quote rv">
-        <span class="quote-mk">01</span>
+        <span class="quote-mk st">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
         <p>Sam patched a leak for us on a Sunday within hours of being recommended — no fuss. Since then he's redone our guttering, added Leaf Guard, and rebuilt our rusted balcony roof in Colorbond. Full clean-up every time, no ego, job done properly.</p>
         <cite>Andrew Jones<span>CEO, ADP Australia</span></cite>
       </blockquote>
       <blockquote class="quote rv">
-        <span class="quote-mk">02</span>
-        <p>Sam came out same day for our emergency leak. Professional, efficient, and fixed it properly. Excellent communication and a fair price. Highly recommended.</p>
-        <cite>David M.<span>Cronulla</span></cite>
+        <span class="quote-mk st">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <p class="qbig">&ldquo;Excellent job and great crew.&rdquo;</p>
+        <cite>Lewis G.<span>Google review</span></cite>
       </blockquote>
-      <blockquote class="quote rv">
-        <span class="quote-mk">03</span>
-        <p>Had massive storm damage. Sam got us back on the roof the same week. Insurance claim went smooth because of his documentation. Absolute legend.</p>
-        <cite>Michael R.<span>Menai</span></cite>
-      </blockquote>
-      <blockquote class="quote rv">
-        <span class="quote-mk">04</span>
-        <p>Had a full Colorbond roof installed. Sam and his team were organised, safe, and left the site spotless. Best investment we've made in our home.</p>
-        <cite>Karen L.<span>Sutherland Shire</span></cite>
-      </blockquote>
-      <blockquote class="quote rv">
-        <span class="quote-mk">05</span>
-        <p>Professional inspection report helped us negotiate the purchase price on our new home. Clear photos, written findings, and Sam explained everything clearly.</p>
-        <cite>Stephen K.<span>Bondi</span></cite>
-      </blockquote>
-      <blockquote class="quote rv">
-        <span class="quote-mk">06</span>
-        <p>Sam stands behind his work and it shows. No issues, no chasing him up, no problems. That's exactly what you want in a tradie.</p>
-        <cite>Linda T.<span>Coogee</span></cite>
-      </blockquote>
-    </div>
-    <div class="rv" style="margin-top:34px">
-      <a href="/review" class="btn btn-gold">
-        <span class="roll"><i><b>Had us out? Leave a review</b><b>Had us out? Leave a review</b></i></span>
-        <span class="circ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-      </a>
+      <div class="quote quote-cta rv">
+        <span class="quote-mk">Had us out?</span>
+        <p>Tell other locals how we went. It takes about a minute and means a lot to a small crew.</p>
+        <a href="/review" class="btn btn-gold">
+          <span class="roll"><i><b>Leave a review</b><b>Leave a review</b></i></span>
+          <span class="circ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -683,7 +715,7 @@ h2.big em{font-style:italic;font-weight:600;color:var(--gold)}
 <!-- 05 · FAQ -->
 <section class="sec">
   <div class="wrap px">
-    <div class="badge-row rv"><span class="badge-num">05</span><span class="badge-lab">Before you call</span></div>
+    <div class="badge-row rv"><span class="badge-num">06</span><span class="badge-lab">Before you call</span></div>
     <div class="rv"><h2 class="big">Got <em>questions?</em></h2></div>
     <div class="faq rv">
       <div class="fq">
@@ -713,7 +745,7 @@ h2.big em{font-style:italic;font-weight:600;color:var(--gold)}
 <!-- 06 · CONTACT -->
 <section class="sec sec-dark" id="quote">
   <div class="wrap px">
-    <div class="badge-row rv"><span class="badge-num">06</span><span class="badge-lab">Get in touch</span></div>
+    <div class="badge-row rv"><span class="badge-num">07</span><span class="badge-lab">Get in touch</span></div>
     <div class="rv" style="max-width:60ch">
       <h2 class="big">That's it. <em>No sales pitch.</em></h2>
       <p class="lead" style="margin-top:16px">Call or book a free inspection. We'll look at your roof, give you a straight answer on what needs doing and what it'll cost. Then you decide.</p>
@@ -810,6 +842,9 @@ h2.big em{font-style:italic;font-weight:600;color:var(--gold)}
           <li><a href="/emergency">Emergency</a></li>
           <li><a href="/projects">Projects</a></li>
           <li><a href="/about">About</a></li>
+          <li><a href="/cronulla">Cronulla</a></li>
+          <li><a href="/sutherland-shire">Sutherland Shire</a></li>
+          <li><a href="/eastern-suburbs">Eastern Suburbs</a></li>
           <li><a href="/privacy">Privacy</a></li>
           <li><a href="/terms">Terms</a></li>
         </ul>

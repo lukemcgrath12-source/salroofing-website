@@ -419,6 +419,50 @@ h2.big em{font-style:italic;font-weight:600;color:var(--gold)}
 .prose a{color:var(--gold);font-weight:500}
 .prose-meta{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-faint);padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:30px}
 
+
+/* ===== Latitude polish layer ===== */
+.hero,.sec-dark,.phead,.foot,.band{position:relative;isolation:isolate}
+.sec-dark:before,.phead:before,.foot:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 50% at 85% 0%,rgba(200,168,107,.13),transparent 70%),radial-gradient(40% 40% at 0% 100%,rgba(200,168,107,.07),transparent 70%)}
+.sec-dark:after,.phead:after,.hero:after,.band:after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sec-dark>*,.phead>*,.band>*{position:relative;z-index:1}
+.quote,.mate,.pcard,.ucard,.tstep,.form-card,.pillar{transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out),border-color .3s}
+.quote:hover,.mate:hover,.pcard:hover{transform:translateY(-4px);box-shadow:0 24px 44px -26px rgba(20,20,20,.45);border-color:rgba(200,168,107,.55)}
+.ucard:hover{transform:translateY(-4px);border-color:rgba(200,168,107,.5)}
+.mate-img,.pcard-img,.svc-img{overflow:hidden}
+.mate-img img,.pcard-img img,.svc-img img{transition:transform 1s var(--ease-out)}
+.mate:hover .mate-img img,.pcard:hover .pcard-img img,.svc-row:hover .svc-img img{transform:scale(1.06)}
+.svc-row:hover{background:linear-gradient(90deg,rgba(200,168,107,.07),transparent 70%)}
+.form-card{box-shadow:0 30px 60px -30px rgba(0,0,0,.6),0 0 0 1px rgba(200,168,107,.35);border-top:3px solid var(--gold)}
+.big em,h1 em{background:linear-gradient(100deg,#C8A86B 10%,#E3CB97 45%,#AB8B4E 90%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+/* ribbon */
+.ribbon{background:var(--gold);color:var(--char);overflow:hidden;white-space:nowrap;padding:15px 0;border-top:1px solid rgba(0,0,0,.1)}
+.ribbon-t{display:inline-flex;gap:38px;animation:ribbon 38s linear infinite;font-weight:600;font-size:15px;letter-spacing:-.01em}
+.ribbon-t span:after{content:'\2726';margin-left:38px;font-size:11px;opacity:.55}
+@keyframes ribbon{to{transform:translateX(-50%)}}
+/* about collage */
+.collage{position:relative;margin-top:36px;height:430px}
+.collage img{position:absolute;object-fit:cover;border-radius:8px;box-shadow:0 30px 50px -30px rgba(20,20,20,.55)}
+.collage .c1{left:0;top:0;width:68%;height:300px}
+.collage .c2{right:0;bottom:0;width:48%;height:270px;border:6px solid var(--cream)}
+.collage .stamp{position:absolute;left:6%;bottom:18px;background:var(--char);color:var(--cream);border-radius:999px;padding:12px 18px;font-size:13px;font-weight:500;display:flex;gap:10px;align-items:center}
+.collage .stamp b{color:var(--gold);font-weight:700;font-size:16px}
+@media(max-width:700px){.collage{height:340px}.collage .c1{height:230px}.collage .c2{height:200px}}
+/* photo band */
+.pband{position:relative;min-height:560px;display:flex;align-items:flex-end;color:var(--cream);background:#141414 url(sal-roofing-team-group.jpg) center 58%/cover no-repeat;background-attachment:fixed}
+@media(max-width:900px){.pband{background-attachment:scroll;min-height:460px}}
+.pband:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,20,.15) 20%,rgba(20,20,20,.92))}
+.pband .wrap{position:relative;padding-top:80px;padding-bottom:70px;width:100%}
+.pband h2{font-size:clamp(36px,6vw,78px);font-weight:700;line-height:1;letter-spacing:-.035em;max-width:13ch;margin:14px 0 24px}
+.pband h2 em{font-style:italic;font-weight:600;color:var(--gold)}
+/* steps */
+.steps3{display:grid;gap:14px;margin-top:38px;counter-reset:s}
+@media(min-width:860px){.steps3{grid-template-columns:repeat(3,1fr);gap:18px}}
+.step3{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:28px 26px 30px;position:relative;overflow:hidden}
+.step3 i{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--gold-dk)}
+.step3 h4{font-size:21px;font-weight:600;letter-spacing:-.02em;margin:10px 0 8px}
+.step3 p{color:var(--text-mid);font-size:15px}
+.step3 b.n{position:absolute;right:16px;top:-6px;font-size:110px;font-weight:700;color:rgba(200,168,107,.14);line-height:1}
+@media(prefers-reduced-motion:reduce){.ribbon-t{animation:none}}
 </style>
 
 <!-- Google Analytics 4 -->
@@ -449,8 +493,8 @@ h2.big em{font-style:italic;font-weight:600;color:var(--gold)}
     </div>
     <div class="nav-right">
       <span class="nav-note">24/7 &middot; Sam</span>
-      <a href="tel:0432910369" class="btn btn-dark">
-        <span class="roll"><i><b>0432 910 369</b><b>0432 910 369</b></i></span>
+      <a href="/#quote" class="btn btn-dark">
+        <span class="roll"><i><b>Get a free quote</b><b>Get a free quote</b></i></span>
         <span class="circ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
       </a>
     </div>
@@ -466,8 +510,8 @@ h2.big em{font-style:italic;font-weight:600;color:var(--gold)}
       <button class="sheet-close" id="sheetClose" aria-label="Close menu">&times;</button>
     </div>
     <nav class="sheet-nav"><a href="/services">Services <i>01</i></a><a href="/emergency">Emergency <i>02</i></a><a href="/projects">Projects <i>03</i></a><a href="/about">About <i>04</i></a><a href="/#quote">Get a quote <i>05</i></a></nav>
-    <div class="sheet-foot"><a href="tel:0432910369" class="btn btn-gold">
-        <span class="roll"><i><b>Call Sam &mdash; 0432 910 369</b><b>Call Sam &mdash; 0432 910 369</b></i></span>
+    <div class="sheet-foot"><a href="/#quote" class="btn btn-gold">
+        <span class="roll"><i><b>Get a free quote</b><b>Get a free quote</b></i></span>
         <span class="circ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
       </a></div>
   </aside>
@@ -484,10 +528,6 @@ h2.big em{font-style:italic;font-weight:600;color:var(--gold)}
       <a href="/#quote" class="btn btn-gold">
         <span class="roll"><i><b>Get a free quote</b><b>Get a free quote</b></i></span>
         <span class="circ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-      </a>
-      <a href="tel:0432910369" class="btn btn-ghost">
-        <span class="roll"><i><b>0432 910 369</b><b>0432 910 369</b></i></span>
-        <span class="circ"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
       </a>
     </div>
   </div>
@@ -572,12 +612,12 @@ h2.big em{font-style:italic;font-weight:600;color:var(--gold)}
 <section class="band">
   <div class="wrap px band-in">
     <div class="rv">
-      <h2>Roof gone mid-storm? <em>Call now.</em></h2>
+      <h2>Roof gone mid-storm? <em>Get it sorted.</em></h2>
       <p>24/7, weekends included. Same-day response on emergencies across the Eastern Suburbs and the Shire.</p>
     </div>
-    <div class="rv"><a href="tel:0432910369" class="btn btn-dark">
-        <span class="roll"><i><b>0432 910 369</b><b>0432 910 369</b></i></span>
-        <span class="circ"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+    <div class="rv"><a href="/#quote" class="btn btn-dark">
+        <span class="roll"><i><b>Get a free quote</b><b>Get a free quote</b></i></span>
+        <span class="circ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
       </a></div>
   </div>
 </section>
@@ -622,8 +662,7 @@ h2.big em{font-style:italic;font-weight:600;color:var(--gold)}
 </footer>
 
 <div class="callbar" id="callbar">
-  <a href="tel:0432910369" class="cb-call">Call Sam</a>
-  <a href="/#quote" class="cb-quote">Get a quote</a>
+  <a href="/#quote" class="cb-call">Get a free quote &rarr;</a>
 </div>
 
 <script>

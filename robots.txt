@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /review
 
 Sitemap: https://www.sal-roofing.com.au/sitemap.xml

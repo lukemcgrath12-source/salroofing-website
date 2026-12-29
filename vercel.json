@@ -1,4 +1,11 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/chat",
+      "destination": "/?utm_source=missed_call&utm_medium=text#chat",
+      "permanent": false
+    }
+  ]
 }

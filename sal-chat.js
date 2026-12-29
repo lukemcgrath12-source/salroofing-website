@@ -144,10 +144,18 @@
 
   function phone(t) { var m = String(t || '').replace(/[\s().-]/g, '').match(/(?:\+?61|0)[23478]\d{8}(?!\d)/); return m ? m[0].replace(/^\+?61/, '0') : ''; }
   /* Fixed safety advice, shown straight away and never written by the AI */
+  /* Nothing has been sent until they tap send, so the reply can't promise a call or say we have their details */
+  function honest(r, ready) {
+    r = r.replace(/(call(?:ing)? you(?: back)?),? (?:right away|straight away|right now|very soon|soon|shortly|asap|immediately|as soon as (?:possible|we can))/gi, '$1');
+    if (!ready || /\bsend\b/i.test(r)) return r;
+    r = (r.match(/[^.?!]+[.?!]*/g) || []).filter(function (x) { return /\?/.test(x) || !/\bwe(['\u2019]ll| will)\b.*\b(call|touch|contact|back)\b|\b(we|i)(['\u2019]ve| have)\b.*\b(noted|got|received|details|request)\b/i.test(x); }).join('').trim();
+    return (r ? r + ' ' : '') + 'Check the details below and tap send so we get them.';
+  }
   function safety(t) {
+    if (/\b(water|rain|leak\w*|drip\w*|wet)\b.{0,45}\b(?!sky )(lights?|light fitting|downlights?|power ?points?|switch|switchboard|ceiling fan)\b|\b(lights?|downlights?|power ?points?|switchboard)\b.{0,25}\b(leaking|dripping|wet)\b/i.test(t) && !/sky ?light/i.test(t)) return "Keep away from the wet light or power point and don't touch it. If you can safely reach the switchboard, turn the power off there. Stay off the roof, then call us. For sparks or a fallen power line, call 000.";
     if (/power ?lines?|live wire|sparks?\b|electric/i.test(t) && !/electrician/i.test(t)) return "Stay well clear of anything electrical and don't touch water near it. If there's a fallen power line or sparks, call 000.";
     if (/(ceiling|roof).{0,25}(sag|bulg|collaps|cav(ed|ing)|fall(en|ing))/i.test(t)) return "Keep everyone out from under that part of the ceiling and stay off the roof. If anyone's hurt or in danger, call 000.";
-    if (/pouring|flood|gushing|coming in now|water (is )?(everywhere|coming)|(tree|branch).{0,25}(roof|through|fell|fallen)|(roof|sheet|tile)s?.{0,20}(blown|gone|lifted|ripped|came off|come off)|storm damage|hail/i.test(t)) return "Stay off the roof, even for a quick look. Move what you can away from the water and keep clear of wet lights or power points. Then call us.";
+    if (/pouring|flood|gushing|coming in now|water (is )?(everywhere|coming)|(tree|branch).{0,25}(roof|through|fell|fallen)|(roof|sheet|tile)s?.{0,20}(blown|gone|lifted|ripped|came off|come off)|(ripped|blew|blown|tore|torn|knocked).{0,25}(roof|sheet|tile)|storm damage|hail (damage|storm)/i.test(t)) return "Stay off the roof, even for a quick look. Move what you can away from the water and keep clear of wet lights or power points. Then call us.";
     if (/emergency/i.test(t)) return 'We take emergency calls 24/7. Calling is the fastest way to get help.';
     return '';
   }
@@ -165,7 +173,10 @@
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (d) {
         for (var f in d.lead) if (d.lead[f]) S.lead[f] = d.lead[f];
-        S.urgent = S.urgent || d.urgent; S.builder = S.builder || d.builder; S.ready = S.ready || d.ready; add(d.reply); end();
+        S.urgent = S.urgent || d.urgent; S.builder = S.builder || d.builder; if (S.lead.phone && !S.lead.job) S.lead.job = S.msgs.filter(function (m) { return m.r === 'u'; })[0].t.slice(0, 400);
+        /* don't leave these to the AI: a call button for anything urgent, and the send card as soon as we can call them back */
+        if (S.urgent && !S.msgs.some(function (m) { return m.w; })) add(safety('emergency'), 1);
+        S.ready = S.ready || d.ready || !!(S.lead.phone && (S.urgent || S.lead.name)); add(S.sent ? d.reply : honest(d.reply, S.ready)); end();
       })
       .catch(function () { S.script = true; scripted(t).then(end); });
   }

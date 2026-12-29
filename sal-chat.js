@@ -147,8 +147,8 @@
   /* Nothing has been sent until they tap send, so the reply can't promise a call or say we have their details */
   function honest(r, ready) {
     r = r.replace(/(call(?:ing)? you(?: back)?),? (?:right away|straight away|right now|very soon|soon|shortly|asap|immediately|as soon as (?:possible|we can))/gi, '$1');
-    if (!ready || /\bsend\b/i.test(r)) return r;
-    r = (r.match(/[^.?!]+[.?!]*/g) || []).filter(function (x) { return /\?/.test(x) || !/\bwe(['\u2019]ll| will)\b.*\b(call|touch|contact|back)\b|\b(we|i)(['\u2019]ve| have)\b.*\b(noted|got|received|details|request)\b/i.test(x); }).join('').trim();
+    if (!ready || (!S.urgent && /\bsend\b/i.test(r))) return r;
+    r = (r.match(/[^.?!]+[.?!]*/g) || []).filter(function (x) { return /\?/.test(x) ? !S.urgent : !/\bsend\b/i.test(x) && !/\bwe(['\u2019]ll| will)\b.*\b(call|touch|contact|back)\b|\b(we|i)(['\u2019]ve| have)\b.*\b(noted|got|received|details|request)\b/i.test(x); }).join('').trim();
     return (r ? r + ' ' : '') + 'Check the details below and tap send so we get them.';
   }
   function safety(t) {
@@ -176,6 +176,7 @@
         S.urgent = S.urgent || d.urgent; S.builder = S.builder || d.builder; if (S.lead.phone && !S.lead.job) S.lead.job = S.msgs.filter(function (m) { return m.r === 'u'; })[0].t.slice(0, 400);
         /* don't leave these to the AI: a call button for anything urgent, and the send card as soon as we can call them back */
         if (S.urgent && !S.msgs.some(function (m) { return m.w; })) add(safety('emergency'), 1);
+        if (S.urgent && S.lead.phone && !S.lead.timing) S.lead.timing = 'Urgent';
         S.ready = S.ready || d.ready || !!(S.lead.phone && (S.urgent || S.lead.name)); add(S.sent ? d.reply : honest(d.reply, S.ready)); end();
       })
       .catch(function () { S.script = true; scripted(t).then(end); });

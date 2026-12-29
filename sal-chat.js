@@ -169,7 +169,7 @@
     busy = true; draw();
     var end = function () { busy = false; draw(); };
     if (S.script || S.msgs.length > 38) return setTimeout(function () { scripted(t).then(end); }, 350);
-    fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: S.msgs.map(function (m) { return { r: m.r, t: m.t }; }) }) })
+    fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: S.msgs.filter(function (m) { return !m.w; }).map(function (m) { return { r: m.r, t: m.t }; }) }) })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (d) {
         for (var f in d.lead) if (d.lead[f]) S.lead[f] = d.lead[f];
@@ -196,6 +196,7 @@
   /* Answers all come from the SAL Roofing website */
   var FAQ = [
     [/\b(real person|human|(ro)?bot|is this ai|are you ai)\b/i, "I'm the automated assistant for SAL Roofing. A real person calls you back."],
+    [/\btarp|(get|climb|go|hop|jump)\w* (up|on)\b.{0,20}(roof|there|take|look)|ladder/i, 'Please stay off the roof, even for a quick look or photo. Leave that part to us.'],
     [/asbestos|fibro/i, "If it might be asbestos, leave it alone. Don't drill, clean or walk on it. We'll talk it through when we call."],
     [/insurance (claim|job|work|paper|compan)|\bclaim/i, 'Yes, we can give you the paperwork for an insurance claim.'],
     [/licen[cs]e|insured|\binsurance\b/i, 'Yes, licensed and fully insured. Licence 497621C.'],
